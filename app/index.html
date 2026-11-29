@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내 손 안의 제4공간 · 시애틀지구촌교회</title>
+<meta name="description" content="집도 일터도 아닌 네 번째 공간. 시애틀지구촌교회를 홈 화면에 앱으로 담아 두세요. 예배·말씀·오시는 길이 한 번에 열립니다. 지금 모습 그대로 오시면 됩니다.">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/images/icon-192-r.png">
+<link rel="manifest" href="/manifest.json">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="시애틀지구촌교회">
+<meta property="og:title" content="시애틀지구촌교회 — 내 손 안의 제4공간">
+<meta property="og:description" content="집도 일터도 아닌 네 번째 공간. 교회를 홈 화면에 담아 두면 예배·말씀·오시는 길이 늘 곁에 있습니다. 지금 모습 그대로 오시면 됩니다.">
+<meta property="og:url" content="https://www.ijiguchon.org/app/">
+<meta property="og:image" content="https://www.ijiguchon.org/images/genesis1314.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="시애틀지구촌교회 — 내 손 안의 제4공간">
+<meta name="twitter:description" content="교회를 홈 화면에 담아 두세요. 지금 모습 그대로 오시면 됩니다.">
+<meta name="twitter:image" content="https://www.ijiguchon.org/images/genesis1314.jpg">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+
+<style>
+  :root{
+    /* 교회 브랜드 semantic token (실값 — hebron_ds.py 가 아래 블록에서 재정의) */
+    --color-primary:var(--color-primary);        /* heritage navy */
+    --color-accent:var(--color-accent);         /* warm gold */
+    --color-background:var(--color-background);      /* cream */
+    --color-surface:#ffffff;
+    --color-text-inverse:#ffffff;
+    --color-ink:#26211a;            /* 본문 먹색 */
+    --color-ink-soft:#5c5346;
+    --color-line:rgba(20,33,61,.12);
+    --color-accent-soft:rgba(184,146,74,.14);
+    --color-primary-soft:rgba(20,33,61,.06);
+
+    --radius-card:22px;
+    --radius-btn:14px;
+    --radius-chip:999px;
+
+    --font-ko:var(--font-sans);
+    --font-en:var(--font-sans);
+    --shadow-card:0 18px 48px rgba(20,33,61,.16), 0 2px 8px rgba(20,33,61,.08);
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--font-ko);
+    color:var(--color-ink);
+    background:
+      radial-gradient(1200px 520px at 50% -8%, rgba(184,146,74,.16), transparent 60%),
+      var(--color-background);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+    min-height:100vh;
+    padding:22px 16px calc(28px + env(safe-area-inset-bottom));
+    display:flex;
+    justify-content:center;
+  }
+  .en{display:none}
+  body.lang-en .ko{display:none}
+  body.lang-en .en{display:inline}
+  body.lang-en .en.blk{display:block}
+  body.lang-en{font-family:var(--font-en)}
+
+  .card{
+    width:100%;
+    max-width:460px;
+    background:var(--color-surface);
+    border-radius:var(--radius-card);
+    box-shadow:var(--shadow-card);
+    overflow:hidden;
+    position:relative;
+  }
+
+  /* 언어 토글 */
+  .lang-toggle{
+    position:absolute;
+    top:14px; right:14px; z-index:5;
+    min-height:36px; min-width:44px;
+    padding:0 14px;
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    font-family:var(--font-en);
+    font-size:13px; font-weight:600; letter-spacing:.02em;
+    color:var(--color-text-inverse);
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.4);
+    border-radius:var(--radius-chip);
+    cursor:pointer;
+  }
+  .lang-toggle:focus-visible{outline:3px solid var(--color-accent);outline-offset:2px}
+  .lang-toggle .on{color:#f3e7cf}
+  .lang-toggle .sep{opacity:.5}
+
+  /* 헤더 (네이비) */
+  .hero{
+    background:
+      radial-gradient(520px 260px at 82% -30%, rgba(184,146,74,.34), transparent 62%),
+      linear-gradient(160deg, #1a2a4d 0%, var(--color-primary) 60%, #0f1830 100%);
+    color:var(--color-text-inverse);
+    padding:30px 26px 32px;
+    position:relative;
+  }
+  .eyebrow{
+    display:inline-block;
+    font-family:var(--font-en);
+    font-size:12.5px; font-weight:600;
+    letter-spacing:.14em; text-transform:uppercase;
+    color:#e4c98b; margin-bottom:14px;
+  }
+  .hero h1{
+    margin:0;
+    font-size:28px; line-height:1.3; font-weight:700; letter-spacing:-.01em;
+  }
+  .hero .welcome{
+    margin:14px 0 0;
+    font-size:15px; color:rgba(255,255,255,.88); line-height:1.65;
+  }
+  .rule{height:3px;width:46px;background:var(--color-accent);border-radius:3px;margin:18px 0 0}
+
+  .body{padding:22px 22px 8px}
+
+  .block{margin-bottom:22px}
+  .block-head{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+  .block-head .ic{
+    width:30px;height:30px;flex:0 0 30px;border-radius:9px;
+    background:var(--color-accent-soft);
+    display:inline-flex;align-items:center;justify-content:center;color:var(--color-accent);
+  }
+  .block-head .ic svg{width:17px;height:17px;display:block}
+  .block-head h2{margin:0;font-size:15px;font-weight:700;color:var(--color-primary);letter-spacing:.01em}
+
+  /* 왜 담아 두나요 — 가치 3줄 (인지주의: 단순한 그림) */
+  .whys{list-style:none;margin:0;padding:0}
+  .whys li{
+    display:flex;gap:11px;align-items:flex-start;
+    font-size:14.5px;color:var(--color-ink);padding:9px 0;
+  }
+  .whys li:not(:last-child){border-bottom:1px solid var(--color-line)}
+  .whys li .dot{flex:0 0 18px;width:18px;height:18px;margin-top:2px;color:var(--color-accent)}
+  .whys li .dot svg{width:18px;height:18px;display:block}
+  .whys li b{color:var(--color-primary);font-weight:700}
+
+  /* 설치 박스 (행동주의: 하나의 큰 버튼 + 즉각 안내) */
+  .install{
+    border:1px solid var(--color-line);
+    border-radius:var(--radius-btn);
+    background:var(--color-primary-soft);
+    padding:16px 16px 14px;
+  }
+  .install .lead{font-size:14px;color:var(--color-ink-soft);margin:0 0 12px}
+  .install .lead b{color:var(--color-primary)}
+  .state{
+    display:none;
+    margin:0 0 12px;padding:10px 12px;
+    border-radius:var(--radius-md);background:var(--color-accent-soft);
+    font-size:13.5px;color:var(--color-accent-strong,var(--color-accent-hover));font-weight:600;
+    text-align:center;
+  }
+  body.installed .state{display:block}
+  body.installed .install .lead,body.installed #installBtn,body.installed .devtabs,body.installed .steps{display:none}
+
+  #installBtn{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    width:100%;min-height:52px;padding:12px 18px;
+    border-radius:var(--radius-btn);
+    font-size:16px;font-weight:700;letter-spacing:.01em;
+    background:var(--color-accent);color:#1b1407;
+    border:1.5px solid transparent;cursor:pointer;
+    box-shadow:0 8px 20px rgba(184,146,74,.30);
+    transition:transform .12s ease;
+    font-family:inherit;
+  }
+  #installBtn svg{width:19px;height:19px;flex:0 0 19px}
+  #installBtn:active{transform:translateY(1px)}
+  #installBtn:focus-visible{outline:3px solid var(--color-primary);outline-offset:2px}
+
+  /* 기기 탭 */
+  .devtabs{display:flex;gap:6px;margin:14px 0 10px}
+  .devtabs button{
+    flex:1;min-height:40px;padding:6px 8px;
+    border-radius:var(--radius-md);border:1px solid var(--color-line);
+    background:var(--color-surface);color:var(--color-ink-soft);
+    font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;
+    transition:none;
+  }
+  .devtabs button[aria-selected="true"]{
+    background:var(--color-primary);color:var(--color-text-inverse);border-color:var(--color-primary);
+  }
+  .devtabs button:focus-visible{outline:3px solid var(--color-accent);outline-offset:2px}
+
+  .steps{margin:0}
+  .steps ol{margin:0;padding:0;list-style:none;counter-reset:st}
+  .steps li{
+    position:relative;counter-increment:st;
+    padding:8px 0 8px 34px;font-size:14px;color:var(--color-ink);line-height:1.55;
+  }
+  .steps li:not(:last-child){border-bottom:1px solid var(--color-line)}
+  .steps li::before{
+    content:counter(st);
+    position:absolute;left:0;top:7px;
+    width:23px;height:23px;border-radius:50%;
+    background:var(--color-accent-soft);color:var(--color-accent-strong,var(--color-accent-hover));
+    font-family:var(--font-en);font-size:12.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .steps li .key{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:1px 7px;margin:0 1px;border-radius:7px;
+    background:var(--color-surface);border:1px solid var(--color-line);
+    font-weight:600;color:var(--color-primary);white-space:nowrap;
+  }
+  .steps li .key svg{width:14px;height:14px}
+
+  /* 마음의 문 (구성주의) */
+  .doors{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+  .door{
+    display:inline-flex;align-items:center;
+    padding:8px 13px;border-radius:var(--radius-chip);
+    background:var(--color-primary-soft);border:1px solid var(--color-line);
+    font-size:13.5px;color:var(--color-ink);font-weight:600;
+  }
+  .invite{
+    margin-top:14px;padding:14px 16px;border-radius:var(--radius-btn);
+    background:var(--color-accent-soft);
+    font-size:15px;color:var(--color-primary);font-weight:600;line-height:1.6;text-align:center;
+  }
+
+  /* CTA */
+  .cta{padding:4px 0 2px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    width:100%;min-height:50px;padding:12px 18px;
+    border-radius:var(--radius-btn);
+    font-size:15px;font-weight:700;text-decoration:none;margin-bottom:11px;
+    letter-spacing:.01em;border:1.5px solid transparent;cursor:pointer;
+    transition:transform .12s ease;
+  }
+  .btn svg{width:18px;height:18px;flex:0 0 18px}
+  .btn-primary{background:var(--color-primary);color:var(--color-text-inverse);box-shadow:0 8px 20px rgba(20,33,61,.22)}
+  .btn-accent{background:var(--color-accent);color:#1b1407;box-shadow:0 8px 20px rgba(184,146,74,.28)}
+  .btn-ghost{background:var(--color-surface);color:var(--color-primary);border-color:var(--color-line)}
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible{outline:3px solid var(--color-accent);outline-offset:2px}
+
+  /* footer */
+  .foot{text-align:center;padding:20px 22px 26px;border-top:1px solid var(--color-line);margin-top:8px}
+  .foot .motto{font-size:13.5px;color:var(--color-ink-soft);letter-spacing:.01em}
+  .foot .brand{font-family:var(--font-en);font-size:12px;color:var(--color-ink-soft);opacity:.75;margin-top:8px;letter-spacing:.04em}
+
+  @media (max-width:360px){
+    .hero h1{font-size:25px}
+    .hero{padding:28px 20px 28px}
+    .body{padding:20px 18px 6px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .btn,#installBtn{transition:none}
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap">
+<style id="hebron-ds">
+/* HEBRON MASTER DESIGN SYSTEM v1.0 · Product theme: Church Website (시애틀지구촌교회) */
+:root{
+  /* Typography */
+  --font-korean:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-english:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-sans:'Geist','Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  /* 교회 예외: 큰 제목용 명조 — 영문 Cormorant Garamond, 한글 고운바탕 */
+  --font-display:'Cormorant Garamond','Gowun Batang','Pretendard Variable',serif;
+  --text-display:clamp(40px,6vw,64px); --text-h1:clamp(32px,4.4vw,48px); --text-h2:clamp(26px,3.4vw,36px);
+  --text-h3:clamp(22px,2.6vw,28px); --text-h4:clamp(18px,2vw,22px);
+  --text-body-lg:18px; --text-body:16px; --text-body-sm:14px; --text-caption:12.5px;
+  --weight-regular:400; --weight-medium:500; --weight-semibold:600; --weight-bold:700; --weight-extrabold:800;
+  --leading-heading:1.25; --leading-body:1.7; --leading-ui:1.5; --leading-caption:1.5;
+  --tracking-display:-0.02em; --tracking-heading:-0.015em; --tracking-body:-0.005em; --tracking-ui:0;
+  /* Color — semantic (Church theme: heritage navy · warm gold · cream) */
+  --color-background:#F6F1E7; --color-background-secondary:#F1E6D3;
+  --color-surface:#ffffff; --color-surface-muted:#FBF8F2;
+  --color-text-primary:#1c1f26; --color-text-secondary:#4a4f5a; --color-text-muted:#5F6573;
+  --color-text-disabled:#a9aeb8; --color-text-inverse:#ffffff;
+  --color-border:#E3D9C6; --color-border-subtle:#EAE3D5; --color-border-strong:#D9C7A0;
+  --color-primary:#14213d; --color-primary-hover:#1f2f55; --color-primary-active:#0d1730; --color-primary-foreground:#ffffff;
+  --color-accent:#B8924A; --color-accent-hover:#8f6a2a; --color-accent-strong:#826028;
+  --color-accent-bright:#CDA65B; --color-accent-deep:#A67A2E; --color-accent-on-dark:#E9C77B;
+  --color-success:#12857c; --color-success-soft:#34c3b5; --color-warning:#B7791F;
+  --color-error:#b4532a; --color-info:#2c4d8a; --color-info-soft:#5b7fb5;
+  --color-focus:#2c77b0;
+  --color-scripture:var(--color-primary);
+  --color-brand-kakao:#FEE500; --color-brand-kakao-foreground:#3A1D1D;
+  /* Spacing */
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px; --space-6:24px; --space-8:32px;
+  --space-10:40px; --space-12:48px; --space-16:64px; --space-20:80px; --space-24:96px; --space-32:128px;
+  --space-xs:var(--space-1); --space-sm:var(--space-2); --space-md:var(--space-4); --space-lg:var(--space-6);
+  --space-xl:var(--space-8); --space-2xl:var(--space-12); --space-3xl:var(--space-16);
+  /* Radius */
+  --radius-sm:6px; --radius-md:10px; --radius-lg:14px; --radius-xl:20px; --radius-pill:9999px;
+  /* Shadow */
+  --shadow-sm:0 1px 2px rgba(20,33,61,.06); --shadow-md:0 6px 18px rgba(40,30,10,.06); --shadow-lg:0 18px 40px rgba(20,33,61,.12);
+  /* Layout (breakpoints: sm 560 · md 760 · lg 900 — CSS 변수는 media query에 못 쓰므로 값으로 사용) */
+  --container-max:1200px; --container-reading:760px; --touch-target:44px;
+  /* Motion · Layers */
+  --transition-fast:.15s ease; --transition-base:.2s ease;
+  --z-header:50; --z-dropdown:60; --z-floating:1100; --z-modal:1200;
+}
+html,body{font-family:var(--font-sans)}
+body{font-weight:var(--weight-regular)}
+button,input,select,textarea,optgroup{font-family:inherit}
+code,pre,kbd,samp{font-family:var(--font-mono)}
+:focus-visible{outline:3px solid var(--color-focus)!important;outline-offset:2px!important}
+.host-acts a,.member .mct a,.bd-chip,.loc-go,.cb-acts button,.cb-more,.gm-x,.tm-i,.pgnav button,.d-settle,.ms-kakao,.dp-others a,.dp-hosp button{min-height:var(--touch-target)}
+.gm-x{min-width:var(--touch-target)}
+.lang,.psnav,.gc-send,.gc-x,.d-more{min-height:var(--touch-target)}
+.psnav,.gc-send,.gc-x{min-width:var(--touch-target)}
+.d-greet{display:inline-flex;align-items:center;min-height:var(--touch-target)}
+.tabs .tab{min-height:40px} /* 예외: 모바일 헤더 높이 — 문서화됨 */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+<link id="gmc-name-font-link" rel="stylesheet" href="https://fonts.googleapis.com/css2?display=swap&family=Noto+Serif+KR:wght@700&text=%EC%8B%9C%EC%95%A0%ED%8B%80%EC%A7%80%EA%B5%AC%EC%B4%8C%EA%B5%90%ED%9A%8C">
+<style id="gmc-name-font">.brand b,.brand .wm b,footer .fc .nm{font-family:'Noto Serif KR','Gowun Batang',serif!important;font-weight:700!important;letter-spacing:-.3px}.tabs .tab{min-height:32px!important;padding-top:5px!important;padding-bottom:5px!important}.topbar .row{height:52px}@media(max-width:860px){.topbar .row{height:auto;padding-top:5px!important;padding-bottom:4px!important;row-gap:2px!important}.topbar .tabs{margin-top:0!important}}body:not(:has(#p-newcomer)) footer .fg,body:not(:has(#p-newcomer)) footer .fmin{display:none}body:not(:has(#p-newcomer)) footer{padding:14px 0 16px}body:not(:has(#p-newcomer)) footer .fcopy{margin-top:0;padding-top:0;border-top:0}</style>
+</head>
+<body>
+<main class="card" role="main">
+
+  <button class="lang-toggle" id="langBtn" type="button" aria-label="한국어/English">
+    <span class="l-ko on">한</span><span class="sep">/</span><span class="l-en">EN</span>
+  </button>
+
+  <header class="hero">
+    <span class="eyebrow">제4공간 · The Fourth Space</span>
+    <h1>
+      <span class="ko">교회가 늘<br>곁에 있도록</span>
+      <span class="en">Church, always<br>within reach</span>
+    </h1>
+    <p class="welcome">
+      <span class="ko">집도, 일터도, 사랑방도 아닌 <b style="color:#e4c98b;font-weight:700">네 번째 공간</b>. 시애틀지구촌교회를 홈 화면에 담아 두면 예배와 말씀이 늘 곁에 있습니다.</span>
+      <span class="en">Not home, not work, not the corner café — a <b style="color:#e4c98b;font-weight:700">fourth space</b>. Keep our church on your home screen, and worship stays within reach.</span>
+    </p>
+    <div class="rule" aria-hidden="true"></div>
+  </header>
+
+  <div class="body">
+
+    <!-- 왜 담아 두나요 (인지주의: 단순한 그림) -->
+    <section class="block">
+      <div class="block-head">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 21V9h6v12"/></svg>
+        </span>
+        <h2><span class="ko">왜 담아 두나요</span><span class="en">Why keep it</span></h2>
+      </div>
+      <ul class="whys">
+        <li>
+          <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <span><span class="ko"><b>늘 곁에.</b> 예배·말씀·오시는 길·우동 한 그릇까지 한 번에 열립니다.</span><span class="en"><b>Always near.</b> Worship, the Word, directions — all in one tap.</span></span>
+        </li>
+        <li>
+          <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+          <span><span class="ko"><b>앱스토어가 필요 없습니다.</b> 지금 이 화면에서 바로 담깁니다.</span><span class="en"><b>No app store needed.</b> It installs right from this page.</span></span>
+        </li>
+        <li>
+          <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></span>
+          <span><span class="ko"><b>가볍습니다.</b> 저장 공간을 거의 쓰지 않고, 늘 최신으로 열립니다.</span><span class="en"><b>Light.</b> Almost no storage, always up to date.</span></span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 설치 (행동주의: 큰 버튼 하나 + 기기별 안내) -->
+    <section class="block">
+      <div class="block-head">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 11l4 4 4-4"/><path d="M5 21h14"/></svg>
+        </span>
+        <h2><span class="ko">홈 화면에 담기</span><span class="en">Add to home screen</span></h2>
+      </div>
+
+      <div class="install">
+        <div class="state" id="stateMsg">
+          <span class="ko">이미 홈 화면에 담겨 있습니다. 환영합니다.</span>
+          <span class="en">Already on your home screen. Welcome.</span>
+        </div>
+
+        <p class="lead">
+          <span class="ko">버튼을 한 번 누르면 끝. 다음부터는 <b>아이콘만 누르면</b> 바로 열립니다.</span>
+          <span class="en">One tap and done. After that, <b>just tap the icon</b> to open.</span>
+        </p>
+
+        <button id="installBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 11l4 4 4-4"/><path d="M5 21h14"/></svg>
+          <span class="ko" id="btnKo">홈 화면에 교회앱 담기</span>
+          <span class="en" id="btnEn">Add the church app</span>
+        </button>
+
+        <div class="devtabs" role="tablist" aria-label="기기 선택">
+          <button type="button" role="tab" data-dev="ios" aria-selected="false">iPhone</button>
+          <button type="button" role="tab" data-dev="android" aria-selected="false">Android</button>
+          <button type="button" role="tab" data-dev="desktop" aria-selected="false"><span class="ko">노트북</span><span class="en">Laptop</span></button>
+        </div>
+
+        <!-- iOS -->
+        <div class="steps" data-steps="ios" hidden>
+          <ol>
+            <li><span class="ko">맨 아래 <span class="key">공유<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></span> 버튼을 누르세요. (Safari)</span><span class="en">Tap the <span class="key">Share<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></span> button at the bottom. (Safari)</span></li>
+            <li><span class="ko">목록에서 <span class="key">홈 화면에 추가</span> 를 고르세요.</span><span class="en">Choose <span class="key">Add to Home Screen</span>.</span></li>
+            <li><span class="ko">오른쪽 위 <span class="key">추가</span> 를 누르면 끝. 홈 화면에 교회 아이콘이 생깁니다.</span><span class="en">Tap <span class="key">Add</span>. The church icon appears on your home screen.</span></li>
+          </ol>
+        </div>
+
+        <!-- Android -->
+        <div class="steps" data-steps="android" hidden>
+          <ol>
+            <li><span class="ko">오른쪽 위 <span class="key">점 세 개</span> 메뉴를 누르세요. (Chrome · 삼성 인터넷)</span><span class="en">Tap the <span class="key">⋮ menu</span> at the top right. (Chrome · Samsung Internet)</span></li>
+            <li><span class="ko"><span class="key">홈 화면에 추가</span> 또는 <span class="key">앱 설치</span> 를 고르세요.</span><span class="en">Choose <span class="key">Add to Home screen</span> or <span class="key">Install app</span>.</span></li>
+            <li><span class="ko"><span class="key">설치</span> 를 누르면 끝.</span><span class="en">Tap <span class="key">Install</span>. Done.</span></li>
+          </ol>
+        </div>
+
+        <!-- Desktop -->
+        <div class="steps" data-steps="desktop" hidden>
+          <ol>
+            <li><span class="ko">주소창 오른쪽 <span class="key">설치 아이콘<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></span> 을 누르세요. (Chrome · Edge)</span><span class="en">Click the <span class="key">install icon<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></span> in the address bar. (Chrome · Edge)</span></li>
+            <li><span class="ko"><span class="key">설치</span> 를 누르면 끝. 바탕화면·독에 교회 앱이 생깁니다.</span><span class="en">Click <span class="key">Install</span>. The app appears on your desktop or dock.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 마음의 문 (구성주의: 스스로 그려 보게) -->
+    <section class="block">
+      <div class="block-head">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M14 12h.01"/></svg>
+        </span>
+        <h2><span class="ko">마음에 가장 가까운 문에서</span><span class="en">Start at the nearest door</span></h2>
+      </div>
+      <div class="doors" aria-hidden="false">
+        <span class="door"><span class="ko">하나님이 궁금합니다</span><span class="en">Curious about God</span></span>
+        <span class="door"><span class="ko">쉼이 필요합니다</span><span class="en">I need rest</span></span>
+        <span class="door"><span class="ko">다시 시작하고 싶습니다</span><span class="en">A fresh start</span></span>
+        <span class="door"><span class="ko">자녀와 함께</span><span class="en">With my children</span></span>
+        <span class="door"><span class="ko">그저 와서 보고 싶습니다</span><span class="en">Just come and see</span></span>
+      </div>
+      <div class="invite">
+        <span class="ko">어느 문이든 괜찮습니다.<br>지금 모습 그대로 오시면 됩니다.</span>
+        <span class="en blk">Any door is fine.<br>Come just as you are.</span>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <a class="btn btn-primary" href="https://www.ijiguchon.org/" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9"/></svg>
+        <span class="ko">교회 홈페이지 둘러보기</span><span class="en">Explore the church site</span>
+      </a>
+      <a class="btn btn-ghost" href="https://www.ijiguchon.org/welcome/#location" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span class="ko">이번 주 예배 · 오시는 길</span><span class="en">This week's worship · directions</span>
+      </a>
+      <a class="btn btn-accent" href="mailto:info@ijiguchon.org?subject=%EC%A3%BC%EC%9D%BC%20%EB%B0%A9%EB%AC%B8%20%EB%AF%B8%EB%A6%AC%20%EC%95%8C%EB%A6%BC&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EC%9D%B4%EB%B2%88%20%EC%A3%BC%EC%9D%BC%20%EB%B0%A9%EB%AC%B8%ED%95%98%EB%A0%A4%20%ED%95%A9%EB%8B%88%EB%8B%A4.%0A%0A%EC%84%B1%ED%95%A8%3A%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%0A%ED%95%A8%EA%BB%98%20%EC%98%A4%EC%8B%9C%EB%8A%94%20%EC%9D%B8%EC%9B%90%3A%0A">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+        <span class="ko">이번 주일 방문 미리 알리기</span><span class="en">Tell us you're coming</span>
+      </a>
+    </section>
+
+  </div>
+
+  <footer class="foot">
+    <div class="motto"><span class="ko">당신의 자리가 있는 식탁</span><span class="en">A table where your seat is kept</span></div>
+    <div class="brand">시애틀지구촌교회 · GMC of Greater Seattle</div>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  var body=document.body;
+
+  /* ---- 언어 ---- */
+  var btn=document.getElementById('langBtn');
+  function applyLang(lang){
+    var en=lang==='en';
+    body.classList.toggle('lang-en', en);
+    document.documentElement.setAttribute('lang', en?'en':'ko');
+    btn.querySelector('.l-ko').classList.toggle('on', !en);
+    btn.querySelector('.l-en').classList.toggle('on', en);
+    try{ localStorage.setItem('gmc-app-lang', lang); }catch(e){}
+  }
+  var saved=null; try{ saved=localStorage.getItem('gmc-app-lang'); }catch(e){}
+  if(!saved){ var nav=(navigator.language||'ko').toLowerCase(); saved=nav.indexOf('ko')===0?'ko':'en'; }
+  applyLang(saved);
+  btn.addEventListener('click', function(){ applyLang(body.classList.contains('lang-en')?'ko':'en'); });
+
+  /* ---- 기기 감지 ---- */
+  var ua=(navigator.userAgent||'');
+  var isIOS=/iphone|ipad|ipod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints>1);
+  var isAndroid=/android/i.test(ua);
+  var dev = isIOS ? 'ios' : (isAndroid ? 'android' : 'desktop');
+
+  var tabs=[].slice.call(document.querySelectorAll('.devtabs button'));
+  var panels=[].slice.call(document.querySelectorAll('.steps'));
+  function showDev(d){
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', String(t.dataset.dev===d)); });
+    panels.forEach(function(p){ p.hidden = (p.dataset.steps!==d); });
+    dev=d;
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ showDev(t.dataset.dev); }); });
+  showDev(dev);
+
+  /* ---- 이미 설치됨 ---- */
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone===true;
+  if(standalone){ body.classList.add('installed'); }
+
+  /* ---- 설치 버튼 (행동주의: 즉시 보상) ---- */
+  var deferred=null;
+  var installBtn=document.getElementById('installBtn');
+  var koL=document.getElementById('btnKo'), enL=document.getElementById('btnEn');
+  function setLabel(ko,en){ koL.textContent=ko; enL.textContent=en; }
+
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred=e;
+    setLabel('지금 바로 설치하기','Install now');
+  });
+  window.addEventListener('appinstalled', function(){
+    body.classList.add('installed');
+  });
+
+  installBtn.addEventListener('click', function(){
+    if(deferred){
+      deferred.prompt();
+      deferred.userChoice && deferred.userChoice.then(function(){ deferred=null; });
+      return;
+    }
+    // 네이티브 설치창이 없으면(아이폰 등) 해당 기기 안내로 데려간다
+    var panel=document.querySelector('.steps[data-steps="'+dev+'"]');
+    if(panel){
+      panel.hidden=false;
+      panel.scrollIntoView({behavior:'smooth', block:'center'});
+      panel.animate && panel.animate(
+        [{backgroundColor:'rgba(184,146,74,.16)'},{backgroundColor:'transparent'}],
+        {duration:1200, easing:'ease-out'}
+      );
+    }
+  });
+})();
+</script>
+<script id="gmc-autoupdate">(function(){
+if(!window.fetch)return;
+var PV='20261128-222503',V0=null,SW='serviceWorker' in navigator,had=SW&&!!navigator.serviceWorker.controller,going=false;
+function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='search')return true;
+var f=document.querySelectorAll('textarea,input:not([type=hidden]):not([type=search]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit])');
+for(var i=0;i<f.length;i++){if(f[i].value&&f[i].value!==f[i].defaultValue)return true;}return false;}
+function reload(force){if(going||busy())return;try{var t=+sessionStorage.getItem('gmc-au')||0;if(!force&&Date.now()-t<15000)return;sessionStorage.setItem('gmc-au',Date.now());}catch(_){}
+going=true;var done=function(){location.reload();};fetch(location.href,{cache:'reload',credentials:'same-origin'}).then(done,done);}
+if(SW)navigator.serviceWorker.addEventListener('controllerchange',function(){if(had)reload();had=true;});
+function upd(){if(!SW)return Promise.resolve();return navigator.serviceWorker.getRegistration().then(function(g){if(g)return g.update();}).catch(function(){});}
+function stale(v){try{var k='gmc-au-v',s=(sessionStorage.getItem(k)||'').split('|');var n=s[0]===v?+s[1]||0:0;if(n>=2)return;sessionStorage.setItem(k,v+'|'+(n+1));}catch(_){return;}
+upd().then(function(){reload(true);});}
+function check(){fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+if(!j||!j.v)return;if(V0===null){V0=j.v;if(PV.indexOf('__')<0&&j.v>PV)stale(j.v);return;}
+if(j.v!==V0){V0=j.v;upd().then(function(){setTimeout(reload,1500);});}}).catch(function(){});}
+function start(){if(SW)navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(g){g.update();}).catch(function(){});check();}
+if(document.readyState==='complete')start();else window.addEventListener('load',start);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check();});
+window.addEventListener('pageshow',function(e){if(e.persisted)check();});
+window.addEventListener('online',check);
+setInterval(function(){if(document.visibilityState==='visible')check();},5*60*1000);
+})();</script>
+</body>
+</html>
