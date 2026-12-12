@@ -1080,7 +1080,7 @@ code,pre,kbd,samp{font-family:var(--font-mono)}
 <!-- ════ 처음 오신 분 ════ -->
 <section class="panel show sec" id="p-newcomer"><!-- hp:top --><div id="hp">
 <section class="hp-hero" aria-label="환영">
-<img class="hp-bg" id="hpArt" src="/images/art/news-table.webp" srcset="/images/art/news-table-900.webp 900w, /images/art/news-table.webp 1800w" sizes="100vw" width="1800" height="720" decoding="async" alt="">
+<img class="hp-bg" id="hpArt" sizes="100vw" width="1800" height="720" decoding="async" alt="">
 <p class="hp-cap" id="hpCap"><span class="ko">목장의 저녁 식탁</span><span class="en">An evening at the house church table</span></p>
 <div class="hp-wrap"><div class="hp-copy">
 <p class="hp-eye">Global Mission Church · Everett, WA</p>
@@ -1090,8 +1090,19 @@ code,pre,kbd,samp{font-family:var(--font-mono)}
 </div>
 </div>
 </section>
-</div><!-- /hp:top -->
-<!-- hsa --><section class="hsa" id="hpSatAd" aria-label="나루 우동 안내"><div class="hsa-w">
+</div><style id="hp-early-css">:is(#hp,#hp2) .hp-sunday .hp-rv{opacity:1!important;transform:none!important;transition:none!important}</style>
+<script id="hp-early">(function(){
+var hp=document.getElementById('hp'),tb=document.querySelector('.topbar');
+if(hp&&tb)hp.style.setProperty('--hp-top',tb.offsetHeight+'px');
+/* 주마다 그림 바꾸기 (교회 소식 머리와 같은 순서): 목장의 저녁 식탁 → 지구촌 → 시애틀 커피 → 레이니어 산 → 비 오는 시애틀 → 페리 → 손 맞잡은 기도 */
+var t=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles'}));var d=new Date(t);d.setDate(t.getDate()+((7-t.getDay())%7));
+var A=[['table','목장의 저녁 식탁','An evening at the house church table'],['globe','지구촌 곳곳의 빛','Lights across the global village'],['coffee','시애틀의 커피 한 잔','A cup of Seattle coffee'],['rainier','새벽의 레이니어 산','Mount Rainier at dawn'],['rain','비 오는 시애틀의 밤','A rainy night in Seattle'],['ferry','노을 속 시애틀 페리','A Seattle ferry at sunset'],['hands','손 맞잡은 기도','Hands joined in prayer']];
+var wk=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5+3)/7),a=A[((wk-2960)%A.length+A.length)%A.length],im=document.getElementById('hpArt'),c=document.getElementById('hpCap');
+if(im){im.srcset='/images/art/news-'+a[0]+'-900.webp 900w, /images/art/news-'+a[0]+'.webp 1800w';im.src='/images/art/news-'+a[0]+'.webp';}
+if(c)c.innerHTML='<span class="ko">'+a[1]+'</span><span class="en">'+a[2]+'</span>';
+})();</script>
+<!-- /hp:top -->
+<!-- hsa --><section class="hsa" hidden id="hpSatAd" aria-label="나루 우동 안내"><div class="hsa-w">
 <a class="hsa-card hsa-naru" href="https://www.naruudon.com/" target="_blank" rel="noopener"><span class="hsa-ph"><img src="/images/notice/udon-bowl-480.webp" srcset="/images/notice/udon-bowl-480.webp 480w, /images/notice/udon-bowl.webp 960w" sizes="(max-width:640px) 40vw, 380px" width="480" height="320" loading="lazy" decoding="async" alt="김이 오르는 우동 한 그릇"></span><span class="hsa-tx"><span class="hsa-eye"><span class="ko">환대 운동</span><span class="en">A movement of hospitality</span></span><span class="hsa-t"><span class="ko">나루 우동</span><span class="en">Naru Udon</span></span><span class="hsa-l"><span class="ko">따끈한 우동 한 그릇</span><span class="en">A warm bowl of udon</span></span><span class="hsa-time"><span class="ko">매주 토요일 오전 7시</span><span class="en">Saturdays 7 AM</span></span><span class="hsa-more"><span class="ko">나루 우동 보기 →</span><span class="en">Visit Naru Udon →</span></span></span></a>
 </div></section>
 <style id="hsa-css">.hsa{background:var(--color-background,var(--color-background));padding:36px 0 4px}.hsa-w{max-width:980px;margin:0 auto;padding:0 20px}.hsa-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);width:100%;padding:0;margin:0;border:1.5px solid rgba(184,146,74,.55);border-radius:var(--radius-xl);overflow:hidden;background:var(--color-primary,var(--color-primary));color:var(--color-text-inverse);text-align:left;font:inherit;cursor:pointer;box-shadow:0 10px 26px rgba(20,33,61,.16);transition:transform .15s,box-shadow .15s}.hsa-card:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(20,33,61,.22)}.hsa-card:focus-visible{outline:3px solid var(--color-focus,#2c77b0);outline-offset:3px}.hsa-ph{position:relative;display:block;min-height:250px;background:#0b1428}.hsa-ph img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%}.hsa-tx{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:24px 28px;word-break:keep-all}.hsa-pill{background:var(--color-accent-on-dark);color:var(--color-primary,var(--color-primary));font-size:16px;font-weight:800;padding:5px 14px;border-radius:var(--radius-pill)}.hsa-eye{margin-top:4px;font-size:16px;color:rgba(255,255,255,.82)}.hsa-t{font-size:clamp(26px,3.2vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.15}.hsa-l{font-size:clamp(17px,2vw,20px);font-weight:700;color:#F3D9A4}.hsa-time{font-size:16px;font-weight:600;color:var(--color-text-inverse)}.hsa-more{margin-top:6px;font-size:16px;font-weight:700;color:var(--color-accent-on-dark)}@media (max-width:640px){.hsa{padding-top:28px}.hsa-w{padding:0 16px}.hsa-card{grid-template-columns:1fr}.hsa-ph{min-height:180px}.hsa-tx{padding:18px 20px 20px}}.hsa-card.hsa-in{grid-column:1/-1;box-shadow:none;border-color:rgba(233,199,123,.7)}.hsa-in .hsa-ph{min-height:200px}.hsa-in .hsa-tx{padding:20px 24px}.hsa-in .hsa-t{font-size:clamp(22px,2.6vw,28px)}@media (max-width:640px){.hsa-card.hsa-in{grid-template-columns:40% 1fr}.hsa-in .hsa-ph{min-height:0}.hsa-in .hsa-tx{padding:14px 14px 16px;gap:4px}.hsa-in .hsa-t{font-size:20px}.hsa-in .hsa-l{font-size:16px}.hsa-in .hsa-time{font-size:16px}.hsa-in .hsa-eye{font-size:15px;margin-top:2px}.hsa-in .hsa-pill{font-size:15px;padding:4px 10px}.hsa-in .hsa-more{font-size:15px;margin-top:2px}}@media (prefers-reduced-motion:reduce){.hsa-card{transition:none}.hsa-card:hover{transform:none}}#hsaBox{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(11,20,40,.8)}#hsaBox .hsab-card{position:relative;width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--color-surface);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}#hsaBox .hsab-card img{display:block;width:100%;height:auto}#hsaBox .hsab-acts{display:flex;gap:8px;padding:12px}#hsaBox .hsab-acts a,#hsaBox .hsab-acts button{flex:1;min-height:48px;border-radius:12px;font-weight:700;font-size:16px;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}#hsaBox .hsab-go{background:var(--color-primary,var(--color-primary));color:var(--color-text-inverse);border:0}#hsaBox .hsab-x{background:var(--color-surface);color:var(--color-primary,var(--color-primary));border:1.5px solid var(--color-primary,var(--color-primary))}#hsaBox a:focus-visible,#hsaBox button:focus-visible{outline:3px solid var(--color-focus,#2c77b0);outline-offset:2px}</style>
@@ -1102,7 +1113,7 @@ var sec=document.getElementById('hpSatAd'); if(!sec) return;
 var c=sec.querySelector('.hsa-card'); 
 /* 바로가기 안의 작은 토요가족기도회 카드 자리로 옮기고 작은 카드는 숨김 (목사님 2026-10-29 '큰 카드를 두 번째 칸으로') */
 function place(){ var b=[].filter.call(document.querySelectorAll('.mstrip .hqb'),function(e){return e.textContent.indexOf('토요가족기도회')>=0;})[0];
- if(!b||!b.parentNode) return; c.classList.add('hsa-in'); b.parentNode.insertBefore(c,b); b.style.display='none'; sec.hidden=true; }
+ if(!b||!b.parentNode){ sec.hidden=false; return; } c.classList.add('hsa-in'); b.parentNode.insertBefore(c,b); b.style.display='none'; sec.hidden=true; }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',place); else place();
 function open(c){
  var en=document.body.classList.contains('lang-en');
@@ -2903,12 +2914,7 @@ if(/[?&]hp=0\b/.test(location.search)){document.documentElement.classList.add('h
 /* 위쪽 고정 메뉴(.topbar) 높이만큼 첫 화면을 내림 */
 var hp=document.getElementById('hp'),tb=document.querySelector('.topbar');
 function fit(){if(hp&&tb)hp.style.setProperty('--hp-top',tb.offsetHeight+'px');}fit();addEventListener('resize',fit);addEventListener('load',fit);
-/* 주마다 그림 바꾸기 (교회 소식 머리와 같은 순서): 목장의 저녁 식탁 → 지구촌 → 시애틀 커피 → 레이니어 산 → 비 오는 시애틀 → 페리 → 손 맞잡은 기도 */
-var t=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles'}));var d=new Date(t);d.setDate(t.getDate()+((7-t.getDay())%7));
-var A=[['table','목장의 저녁 식탁','An evening at the house church table'],['globe','지구촌 곳곳의 빛','Lights across the global village'],['coffee','시애틀의 커피 한 잔','A cup of Seattle coffee'],['rainier','새벽의 레이니어 산','Mount Rainier at dawn'],['rain','비 오는 시애틀의 밤','A rainy night in Seattle'],['ferry','노을 속 시애틀 페리','A Seattle ferry at sunset'],['hands','손 맞잡은 기도','Hands joined in prayer']];
-var wk=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5+3)/7),a=A[((wk-2960)%A.length+A.length)%A.length],im=document.getElementById('hpArt'),c=document.getElementById('hpCap');
-if(im&&a[0]!=='table'){im.srcset='/images/art/news-'+a[0]+'-900.webp 900w, /images/art/news-'+a[0]+'.webp 1800w';im.src='/images/art/news-'+a[0]+'.webp';}
-if(c)c.innerHTML='<span class="ko">'+a[1]+'</span><span class="en">'+a[2]+'</span>';
+/* 이번 주 그림은 위쪽 hp-early 가 고른다 */
 var els=[].slice.call(document.querySelectorAll('.hp-rv'));
 if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
@@ -3039,7 +3045,7 @@ if('IntersectionObserver' in window){ var o=new IntersectionObserver(function(es
 <script id="home-btn" src="/home-btn.js" defer></script>
 <script id="gmc-autoupdate">(function(){
 if(!window.fetch)return;
-var PV='20261212-010033',V0=null,SW='serviceWorker' in navigator,had=SW&&!!navigator.serviceWorker.controller,going=false;
+var PV='20261212-011618',V0=null,SW='serviceWorker' in navigator,had=SW&&!!navigator.serviceWorker.controller,going=false;
 function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='search')return true;
 var f=document.querySelectorAll('textarea,input:not([type=hidden]):not([type=search]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit])');
 for(var i=0;i<f.length;i++){if(f[i].value&&f[i].value!==f[i].defaultValue)return true;}return false;}
