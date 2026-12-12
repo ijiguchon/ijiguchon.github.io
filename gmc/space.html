@@ -243,5 +243,6 @@ function apply(){ var want=''; try{ want=localStorage.getItem(K)||''; }catch(e){
   if(typeof window.toggleLang==='function'&&!window.toggleLang.__gls){ var o=window.toggleLang; window.toggleLang=function(){ var r=o.apply(this,arguments); save(); globe(); return r; }; window.toggleLang.__gls=1; } }
 if(document.readyState!=='loading') setTimeout(apply,30); else document.addEventListener('DOMContentLoaded',function(){ setTimeout(apply,30); });
 })();</script>
+<script id="home-btn" src="/home-btn.js" defer></script>
 </body>
 </html>

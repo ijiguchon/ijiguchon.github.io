@@ -335,4 +335,5 @@ function set(en){document.body.classList.toggle('lang-en',en);document.documentE
 var en=/[?&]lang=en/.test(location.search);try{if(!/[?&]lang=/.test(location.search)&&localStorage.getItem('gmc-360-lang')==='en')en=true;}catch(_){}set(en);
 b.addEventListener('click',function(){en=!en;set(en);});})();
 </script>
+<script id="home-btn" src="/home-btn.js" defer></script>
 </body></html>

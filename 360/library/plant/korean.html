@@ -249,5 +249,6 @@ if(l!=='ko'&&l!=='en'){try{l=localStorage.getItem('gmc-kr-lang');}catch(_){}}if(
 function set(x){h.lang=x;document.querySelectorAll('.lt button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===x?'true':'false');});
 document.title=x==='en'?'Koreans Near Our New Home — Shepherds’ Meeting':'새 처소 주변 한인 분포 — 목자 모임 자료';try{localStorage.setItem('gmc-kr-lang',x);}catch(_){}}
 document.querySelectorAll('.lt button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set);});});set(l);})();</script>
+<script id="home-btn" src="/home-btn.js" defer></script>
 </body>
 </html>

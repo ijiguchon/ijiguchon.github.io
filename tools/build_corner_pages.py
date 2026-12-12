@@ -163,6 +163,7 @@ h1{{font-size:28px;line-height:1.3;margin:0 0 6px;font-weight:800;word-break:kee
   }});
 }}
 wireSns(document.querySelector('.sns'), location.origin+location.pathname, document.title);</script>
+<script id="home-btn" src="/home-btn.js" defer></script>
 </body>
 </html>
 '''
