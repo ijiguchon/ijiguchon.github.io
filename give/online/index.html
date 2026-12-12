@@ -119,9 +119,10 @@ code,pre,kbd,samp{font-family:var(--font-mono)}
 <a class="go" href="https://give.tithe.ly/?formId=79ef0da6-6864-11ee-90fc-1260ab546d11" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg>온라인 헌금 화면 열기</a>
 <p class="help">어려우시면 주일에 안내 테이블에서 도와드립니다. 지난 헌금 기록을 보거나 정기 헌금을 바꾸고 싶으시면 화면 위쪽의 <b>Sign Up</b>으로 계정을 만드실 수 있습니다(원하실 때만). · <a href="/give/">봉헌 방법 보기</a></p>
 </main>
+<script id="home-btn" src="/home-btn.js" defer></script>
 <script id="gmc-autoupdate">(function(){
 if(!window.fetch)return;
-var PV='20261212-001511',V0=null,SW='serviceWorker' in navigator,had=SW&&!!navigator.serviceWorker.controller,going=false;
+var PV='20261212-010033',V0=null,SW='serviceWorker' in navigator,had=SW&&!!navigator.serviceWorker.controller,going=false;
 function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='search')return true;
 var f=document.querySelectorAll('textarea,input:not([type=hidden]):not([type=search]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit])');
 for(var i=0;i<f.length;i++){if(f[i].value&&f[i].value!==f[i].defaultValue)return true;}return false;}
@@ -141,6 +142,5 @@ window.addEventListener('pageshow',function(e){if(e.persisted)check();});
 window.addEventListener('online',check);
 setInterval(function(){if(document.visibilityState==='visible')check();},5*60*1000);
 })();</script>
-<script id="home-btn" src="/home-btn.js" defer></script>
 </body>
 </html>

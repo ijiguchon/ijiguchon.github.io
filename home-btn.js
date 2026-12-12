@@ -36,7 +36,7 @@
       b.style.cssText += ';box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;background:#fff;color:#14213d;border:1px solid #E3D9C6;white-space:nowrap';
     });
   } else { box.id = 'gmcHomeBox'; box.appendChild(a); d.body.appendChild(box); }
-  if (d.querySelector('#lc-gate,#gate,#qgate')) box.style.zIndex = 2147483001;   // 비밀번호를 묻는 화면에서도 홈으로 나갈 수 있게
+  if (d.querySelector('#lc-gate,#gate,#qgate') || path.indexOf('/1314/') === 0) box.style.zIndex = 2147483001;   // 비밀번호 · 로그인 화면(1314 앱은 나중에 뜸)에서도 홈으로 나갈 수 있게
 
   if (front) {   // 첫 화면: 다른 탭을 볼 때만
     var home = d.getElementById('p-newcomer');

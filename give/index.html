@@ -1767,9 +1767,10 @@ function start(){ scan(document.body);
     .observe(document.body,{childList:true,subtree:true}); }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start); else start();
 })();</script>
+<script id="home-btn" src="/home-btn.js" defer></script>
 <script id="gmc-autoupdate">(function(){
 if(!window.fetch)return;
-var PV='20261212-001511',V0=null,SW='serviceWorker' in navigator,had=SW&&!!navigator.serviceWorker.controller,going=false;
+var PV='20261212-010033',V0=null,SW='serviceWorker' in navigator,had=SW&&!!navigator.serviceWorker.controller,going=false;
 function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='search')return true;
 var f=document.querySelectorAll('textarea,input:not([type=hidden]):not([type=search]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit])');
 for(var i=0;i<f.length;i++){if(f[i].value&&f[i].value!==f[i].defaultValue)return true;}return false;}
@@ -1789,6 +1790,5 @@ window.addEventListener('pageshow',function(e){if(e.persisted)check();});
 window.addEventListener('online',check);
 setInterval(function(){if(document.visibilityState==='visible')check();},5*60*1000);
 })();</script>
-<script id="home-btn" src="/home-btn.js" defer></script>
 </body>
 </html>

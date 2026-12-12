@@ -124,9 +124,10 @@ code,pre,kbd,samp{font-family:var(--font-mono)}
 <p class="ft"><small>주일 연합예배</small>오후 1:30 · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=12918+35th+Ave+SE,+Everett,+WA+98208" target="_blank" rel="noopener">시애틀지구촌교회 오시는 길</a></p>
 <p class="home"><a href="/">홈페이지 전체 보기 · www.ijiguchon.org</a></p>
 </main>
+<script id="home-btn" src="/home-btn.js" defer></script>
 <script id="gmc-autoupdate">(function(){
 if(!window.fetch)return;
-var PV='20261212-001511',V0=null,SW='serviceWorker' in navigator,had=SW&&!!navigator.serviceWorker.controller,going=false;
+var PV='20261212-010033',V0=null,SW='serviceWorker' in navigator,had=SW&&!!navigator.serviceWorker.controller,going=false;
 function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='search')return true;
 var f=document.querySelectorAll('textarea,input:not([type=hidden]):not([type=search]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit])');
 for(var i=0;i<f.length;i++){if(f[i].value&&f[i].value!==f[i].defaultValue)return true;}return false;}
@@ -146,6 +147,5 @@ window.addEventListener('pageshow',function(e){if(e.persisted)check();});
 window.addEventListener('online',check);
 setInterval(function(){if(document.visibilityState==='visible')check();},5*60*1000);
 })();</script>
-<script id="home-btn" src="/home-btn.js" defer></script>
 </body>
 </html>
