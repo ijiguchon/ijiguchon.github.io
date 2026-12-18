@@ -50,7 +50,7 @@ select,.num{min-height:40px;border:1px solid var(--line);border-radius:10px;back
 .ytrow label{font-weight:700;font-size:16px}
 #ytUrl{flex:1 1 320px;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px}
 .ytbody{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:10px;align-items:flex-start}
-.ytbody[hidden]{display:none}
+.ytbody[hidden],#ytFold[hidden]{display:none}
 .ytbox{flex:0 0 min(340px,100%);aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}
 .ytbox iframe,.ytbox>div{width:100%;height:100%;border:0;display:block}
 .ytinfo{flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:8px}
@@ -271,7 +271,7 @@ kbd{font:600 13px ui-monospace,monospace;border:1px solid var(--line);border-bot
 const $=i=>document.getElementById(i);
 const LS='noraeakbo.v2';
 const T333={title:'새찬송가 333장 충성하라 죽도록',key:1,ts:'4/4',autoK:true,sample:'333장 작업판입니다. 위 칸에 유튜브 「찬송가 333장」 주소를 붙여넣고 ▶ 자동 악보 만들기. 가사는 찬송가책에서 절마다 붙여넣으세요.'};
-const S=Object.assign({title:'새 노래',tempo:90,ts:'4/4',key:0,q:2,rng:'hi',sens:6,autoT:true,autoK:true,raw:[],off:0,notes:[],lyrs:['','','','',''],vi:0,chords:[],chU:'half',kbMode:'write',dur:4,metro:1,countIn:1,showKb:true,nid:1,cursor:0,sample:'',yt:null},T333);
+const S=Object.assign({title:'새 노래',tempo:90,ts:'4/4',key:0,q:2,rng:'hi',sens:6,autoT:true,autoK:true,raw:[],off:0,notes:[],lyrs:['','','','',''],vi:0,chords:[],chU:'half',kbMode:'write',dur:4,metro:1,countIn:1,showKb:!matchMedia('(max-width:700px)').matches,nid:1,cursor:0,sample:'',yt:null},T333);
 let sel=null,selCh=null,cap=null,prec=null,playing=null,live=[],trace=[],flux=[],chroma=[],midi=null;
 const HOP=0.02,undoS=[],redoS=[];
 const LET='CDEFGAB',NAT=[0,2,4,5,7,9,11],KO={C:'도',D:'레',E:'미',F:'파',G:'솔',A:'라',B:'시'};
