@@ -65,6 +65,8 @@ ol.pr li::before{content:counter(p);width:22px;height:22px;border-radius:50%;bac
 .cd{height:100%;display:grid;place-content:center;text-align:center;padding:16px;font-variant-numeric:tabular-nums}
 .cd small{font-size:clamp(18px,3vw,40px);color:#d5dcf2;font-weight:600}
 .cd strong{font-size:clamp(56px,17vw,260px);line-height:1.1;font-weight:800;color:var(--sun)}
+.stage{position:relative;height:100%}.vid{position:absolute;inset:0;opacity:0;pointer-events:none;background:#000}.vid.on{opacity:1}.vid iframe{width:100%;height:100%;border:0;display:block}
+.try{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:16px;color:#d5dcf2}.try button{min-height:44px;padding:8px 20px;border:1px solid #d5dcf2;border-radius:10px;background:#0a1020;color:#fff;font:inherit;font-weight:700;cursor:pointer}.try p{margin:8px 16px 0}
 .cd.last strong{font-size:min(60vw,60vh)}
 .cd.new strong{font-size:clamp(44px,11vw,180px)}
 .line{background:var(--tint);border-left:3px solid var(--gold);padding:10px 14px;margin-top:10px;font-size:15px}
@@ -154,7 +156,7 @@ const ORDER = [
 ];
 const ms = s => Date.parse(s + ':00-08:00');
 const clock = s => { const [h,m] = s.slice(11).split(':'); return (h==='00'?12:h>12?h-12:+h) + ':' + m; };
-const row = o => `${o.part?`<li class="part">${o.part}</li>`:''}<li class="row"><span class="t">${clock(o.at)}</span><div><h3>${o.name}</h3>${o.d?`<p class="d">${o.d}</p>`:''}${o.count?'<p class="count" id="count" hidden></p><a class="big" href="https://youtu.be/Y-DBs4VfJzg" target="_blank" rel="noopener">카운트다운 영상 열기</a><button type="button" class="big sub" id="big">남은 시간 크게 보기</button><p class="d">영상은 3분 13초, 밤 11시 56분 47초에 틉니다. 유튜브 「2026-2027 송구영신 카운트 영상」, 기쁨미_이상원</p>':''}</div><span class="m"><b>지금</b>${o.open?'':o.min+'분'}</span>
+const row = o => `${o.part?`<li class="part">${o.part}</li>`:''}<li class="row"><span class="t">${clock(o.at)}</span><div><h3>${o.name}</h3>${o.d?`<p class="d">${o.d}</p>`:''}${o.count?'<p class="count" id="count" hidden></p><a class="big" href="https://youtu.be/Y-DBs4VfJzg" target="_blank" rel="noopener">카운트다운 영상 열기</a><button type="button" class="big sub" id="big">예배실 화면 켜기</button><p class="d">「예배실 화면 켜기」는 앞쪽 큰 화면용입니다. 켜 두면 밤 11시 56분 47초에 영상이 저절로 시작됩니다. 영상: 유튜브 「2026-2027 송구영신 카운트 영상」, 기쁨미_이상원</p>':''}</div><span class="m"><b>지금</b>${o.open?'':o.min+'분'}</span>
 ${o.msg?`<div class="wide msg"><p class="ref">사도행전 27:1–28:31 · 빌립보서 3:13-14</p><strong>To Be Continued...</strong><p>폭풍 속에서도 복음은 멈추지 않는다. 이제 우리 차례다.</p><p class="who">김성수 목사</p></div>`:''}
 ${o.line||o.pr||o.hymns?`<div class="more">${o.line?`<div class="line">${o.line}</div>`:''}${o.pr?`<ol class="pr">${o.pr.map(p=>`<li><span>${p}</span></li>`).join('')}</ol>`:''}${(o.hymns||[]).map(([n,v])=>`<button type="button" class="hy" data-n="${n}"><b>${n}<small>장</small></b><span>${HYMNS[n].title}<em>${v}</em></span><i>악보</i></button>`).join('')}</div>`:''}</li>`;
 document.getElementById('order').innerHTML = ORDER.map(row).join('');
@@ -171,7 +173,39 @@ const tick = () => {
   cd.firstChild.textContent = s <= 0 ? '새해 하늘 복 많이 받으세요' : s <= 10 ? '' : '2027년 새해까지' + (d ? ` ${d}일` : '');
   cd.lastChild.textContent = s <= 0 ? 'Happy New Year!' : s <= 10 ? s : (d || h ? h + ':' + two(m) : m) + ':' + two(s%60);
 };
-tick(); setInterval(tick, 200);
+/* 예배실 화면: 영상(193초)의 0이 자정과 맞도록 11:56:47에 저절로 재생. 영상이 안 나오면 숫자 화면이 그대로 남는다 */
+const LEN = 193;
+let yt = null, ready = false, playing = false, trial = false, failed = false, asked = 0, sought = 0, wake = null;
+const note = t => { const p = document.getElementById('tryp'); if (p) p.textContent = t; };
+const video = () => {
+  const v = document.getElementById('vid'); if (!v) return;
+  const pos = LEN - (ms('2027-01-01T00:00') - Date.now())/1000, live = pos >= 0 && pos < LEN, t = document.getElementById('try');
+  if (live && trial) { trial = false; asked = 0; }
+  t.hidden = pos > -60;
+  document.getElementById('tryb').textContent = trial ? '시험 끝내기' : '영상 미리 시험하기';
+  v.classList.toggle('on', playing);
+  if (!ready || failed || !live) return;
+  if (!playing) { if (Date.now() - asked > 5000) { asked = Date.now(); yt.unMute(); yt.setVolume(100); yt.seekTo(pos, true); yt.playVideo(); } }
+  else if (Math.abs(yt.getCurrentTime() - pos) > 1 && Date.now() - sought > 4000 && LEN - pos > 3) { sought = Date.now(); yt.seekTo(pos + .3, true); }
+};
+const makePlayer = () => {
+  if (!document.getElementById('ytp') || yt) return;
+  yt = new YT.Player('ytp', {videoId:'Y-DBs4VfJzg', playerVars:{controls:0, rel:0, playsinline:1, fs:0, disablekb:1}, events:{
+    onReady: () => { ready = true; },
+    onStateChange: e => { if (e.data === 1) { playing = true; if (trial) note(''); } else if (e.data === 0) { playing = false; trial = false; } else if (e.data === 2 || e.data === 5) playing = false; },
+    onError: () => { failed = true; playing = false; trial = false; note('이 영상은 여기서 열리지 않습니다. 「카운트다운 영상 열기」로 직접 틀어 주세요.'); }
+  }});
+};
+const loadVideo = () => {
+  if (window.YT && YT.Player) return makePlayer();
+  window.onYouTubeIframeAPIReady = makePlayer;
+  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api';
+  s.onerror = () => { failed = true; s.remove(); note('유튜브에 연결되지 않았습니다. 인터넷을 확인한 뒤 화면을 닫았다가 다시 켜 주세요.'); };
+  document.head.append(s);
+};
+const stay = () => { if (navigator.wakeLock && document.getElementById('vid') && !document.hidden) navigator.wakeLock.request('screen').then(w => { wake = w; }).catch(() => {}); };
+document.addEventListener('visibilitychange', stay);
+tick(); setInterval(() => { tick(); video(); }, 200);
 
 const lb = document.getElementById('lb'), body = document.getElementById('lbb');
 document.getElementById('order').addEventListener('click', e => {
@@ -186,10 +220,17 @@ document.getElementById('order').addEventListener('click', e => {
 });
 document.getElementById('big').addEventListener('click', () => {
   document.getElementById('lbt').textContent = '새해 카운트다운';
-  body.innerHTML = '<div class="cd"><small></small><strong></strong></div>'; tick(); lb.showModal();
+  body.innerHTML = '<div class="stage"><div class="cd"><small></small><strong></strong></div><div class="vid" id="vid"><div id="ytp"></div></div><div class="try" id="try"><button type="button" id="tryb">영상 미리 시험하기</button><p id="tryp" role="status">이 화면을 켜 두면 밤 11시 56분 47초에 영상이 저절로 시작됩니다.</p></div></div>';
+  yt = null; ready = playing = trial = failed = false; asked = sought = 0; tick(); video(); lb.showModal(); loadVideo(); stay();
+  document.getElementById('tryb').onclick = () => {
+    if (failed) return;
+    if (!ready) return note('영상을 준비하고 있습니다. 잠시 뒤 다시 눌러 주세요.');
+    if (trial) { trial = false; yt.pauseVideo(); yt.seekTo(0, true); note('시험을 마쳤습니다. 이 화면을 켜 두면 11시 56분 47초에 저절로 시작됩니다.'); }
+    else { trial = true; note('영상을 여는 중입니다…'); yt.unMute(); yt.setVolume(100); yt.seekTo(0, true); yt.playVideo(); }
+  };
   if (lb.requestFullscreen) lb.requestFullscreen().catch(() => {});
 });
-lb.addEventListener('close', () => { body.replaceChildren(); if (document.fullscreenElement) document.exitFullscreen(); });
+lb.addEventListener('close', () => { if (yt && yt.destroy) yt.destroy(); yt = null; ready = playing = trial = false; if (wake) { wake.release(); wake = null; } body.replaceChildren(); if (document.fullscreenElement) document.exitFullscreen(); });
 document.getElementById('lbx').addEventListener('click', () => lb.close());
 }
 </script>
