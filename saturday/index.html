@@ -122,6 +122,7 @@ var esc = function(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c)
 function kdate(iso){ var d=new Date(iso+'T00:00:00'); return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+'일월화수목금토'[d.getDay()]+'요일'; }
 function mdate(iso){ var d=new Date(iso+'T00:00:00'); return (d.getMonth()+1)+'월 '+d.getDate()+'일'; }
 function hm(t){ return String(t||'').replace(/^0/,''); }
+var NY={'2027-01-09':4,'2027-01-16':10};
 var circ=['','①','②','③'];
 function targetSaturday(){ var d=new Date(); var n=new Date(d); n.setDate(d.getDate()+((6-d.getDay()+7)%7)); return n; } // 오늘이 토요일이면 오늘
 function mmddyy(d){ var p=function(n){return (n<10?'0':'')+n;}; return p(d.getMonth()+1)+p(d.getDate())+String(d.getFullYear()).slice(2); }
@@ -202,11 +203,18 @@ function render(d){
     '<p class="lead">'+esc(d.intro||'')+'</p></header>'+
     '<section class="card"><h2>오늘의 순서<span class="tag">찬송을 누르면 악보</span></h2>'+order+'</section>'+
     '<div class="links">'+links+'</div>'+
-    (nw.date?'<p class="foot">다음 주 '+esc(mdate(nw.date))+'(토) 오전 6시 · '+esc(nw.ref||'')+(nw.title?' 「'+esc(nw.title)+'」':'')+'<br>시애틀지구촌교회</p>':'<p class="foot">시애틀지구촌교회</p>');
+    (nw.date?'<p class="foot">다음 주 '+esc(mdate(nw.date))+'(토) '+(NY[nw.date]?'오전 5:30 · 신년 세겹줄기도회':'오전 6시 · '+esc(nw.ref||'')+(nw.title?' 「'+esc(nw.title)+'」':''))+'<br>시애틀지구촌교회</p>':'<p class="foot">시애틀지구촌교회</p>');
   document.title=(d.date?mdate(d.date)+' ':'')+'토요가족기도회 · 시애틀지구촌교회';
   document.querySelectorAll('.hy a[data-fid]').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); openScore(a.dataset.no,a.dataset.title,a.dataset.fid); }); });
 }
 (async function(){
+  /* ny: 1/9 · 1/16 토요일은 신년 세겹줄기도회로 5:30 한 번만 모인다 (2026-12-29) */
+  var ny=isoFromId(mmddyy(targetSaturday()));
+  if(NY[ny]){ document.getElementById('app').innerHTML='<header class="hero"><div class="eyebrow">Saturday Family Prayer</div><h1>토요가족기도회</h1><div class="rule"></div>'+
+    '<div class="date">'+esc(kdate(ny))+' · 오전 5:30 – 6:30</div>'+
+    '<p class="lead">이날은 신년 세겹줄기도회로 오전 5:30에 한 번만 모입니다. 6시 모임은 따로 없습니다.</p></header>'+
+    '<div class="links"><a class="link" href="/newyear/#day'+NY[ny]+'"><div><strong>신년 세겹줄기도회 '+NY[ny]+'일차 순서</strong><span>말씀 · 합심기도 · 개인기도</span></div><span class="arrow">›</span></a></div><p class="foot">시애틀지구촌교회</p>';
+    document.title=mdate(ny)+' 토요가족기도회 · 시애틀지구촌교회'; return; }
   try{ var pr=loadScores(); var d=await loadData(); if(!d) throw new Error('none'); await pr; render(d); }
   catch(e){ document.getElementById('app').innerHTML='<p class="state">이번 주 순서가 아직 올라오지 않았습니다.<br>매주 토요일 오전 6시, 어른과 자녀가 함께 찬양하고 기도합니다.</p>'; }
 })();
