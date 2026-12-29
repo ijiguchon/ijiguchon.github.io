@@ -105,7 +105,8 @@
   /* ── 교회 예배·행사 ── 확인된 것만. 새 일정은 시트에 적는 것이 기본 */
   var FIXED = [{ d: '2026-12-31', ko: '송구영신예배', en: "New Year's Eve Service", mk: '밤 11:00', me: '11:00 PM', u: '/watchnight/' }];
   ['06', '07', '08', '09', '11', '12', '13', '14', '15', '16'].forEach(function (x, i) {
-    FIXED.push({ d: '2027-01-' + x, ko: '신년 세겹줄기도회 ' + (i + 1) + '일차', en: 'New Year Threefold-Cord Prayer, day ' + (i + 1), mk: '오전 5:30 – 6:30', me: '5:30 – 6:30 AM', u: '/newyear/', run: 'threefold2027' });
+    var sat = x === '09' || x === '16'; /* 토요일은 6시 (2026-12-29 목사님) */
+    FIXED.push({ d: '2027-01-' + x, ko: '신년 세겹줄기도회 ' + (i + 1) + '일차', en: 'New Year Threefold-Cord Prayer, day ' + (i + 1), mk: sat ? '오전 6:00 – 7:00' : '오전 5:30 – 6:30', me: sat ? '6:00 – 7:00 AM' : '5:30 – 6:30 AM', u: '/newyear/', run: 'threefold2027' });
   });
   var sheet = [];
   function key(s) { return String(s || '').replace(/\s/g, ''); }
@@ -129,7 +130,7 @@
   function eventsOn(d) {
     var sp = specials(d, d), r = regular(d);
     if (r) {
-      /* 시트에 같은 모임을 다른 시간으로 적으면 그것이 이긴다. 세겹줄기도회 토요일에는 6시 기도회가 따로 없다. */
+      /* 시트에 같은 모임을 다른 시간으로 적으면 그것이 이긴다. 세겹줄기도회 토요일에는 토요가족기도회가 따로 없다. */
       var off = sp.some(function (e) { return key(e.ko).indexOf(r.base) >= 0 || (dow(d) === 6 && e.run === 'threefold2027'); });
       if (!off) { r.kind = 'regular'; sp.push(r); }
     }
