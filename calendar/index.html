@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>교회력 달력 · 시애틀지구촌교회</title>
+<meta name="description" content="오늘이 교회력의 어느 절기인지, 이번 주 예배와 다가오는 행사를 한눈에 봅니다 · Church calendar, worship and events">
+<meta name="theme-color" content="#14213d">
+<link rel="canonical" href="https://www.ijiguchon.org/calendar/">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192-r.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style id="hebron-ds">
+/* HEBRON MASTER DESIGN SYSTEM v1.0 · Product theme: Church Website (시애틀지구촌교회) */
+:root{
+  /* Typography */
+  --font-korean:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-english:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-sans:'Geist','Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  /* 교회 예외: 큰 제목용 명조 — 영문 Cormorant Garamond, 한글 고운바탕 */
+  --font-display:'Cormorant Garamond','Gowun Batang','Pretendard Variable',serif;
+  --text-display:clamp(40px,6vw,64px); --text-h1:clamp(32px,4.4vw,48px); --text-h2:clamp(26px,3.4vw,36px);
+  --text-h3:clamp(22px,2.6vw,28px); --text-h4:clamp(18px,2vw,22px);
+  --text-body-lg:18px; --text-body:16px; --text-body-sm:14px; --text-caption:12.5px;
+  --weight-regular:400; --weight-medium:500; --weight-semibold:600; --weight-bold:700; --weight-extrabold:800;
+  --leading-heading:1.25; --leading-body:1.7; --leading-ui:1.5; --leading-caption:1.5;
+  --tracking-display:-0.02em; --tracking-heading:-0.015em; --tracking-body:-0.005em; --tracking-ui:0;
+  /* Color — semantic (Church theme: heritage navy · warm gold · cream) */
+  --color-background:#F6F1E7; --color-background-secondary:#F1E6D3;
+  --color-surface:#ffffff; --color-surface-muted:#FBF8F2;
+  --color-text-primary:#1c1f26; --color-text-secondary:#4a4f5a; --color-text-muted:#7c8290;
+  --color-text-disabled:#a9aeb8; --color-text-inverse:#ffffff;
+  --color-border:#E3D9C6; --color-border-subtle:#EAE3D5; --color-border-strong:#D9C7A0;
+  --color-primary:#14213d; --color-primary-hover:#1f2f55; --color-primary-active:#0d1730; --color-primary-foreground:#ffffff;
+  --color-accent:#B8924A; --color-accent-hover:#8f6a2a; --color-accent-strong:#9A7130;
+  --color-accent-bright:#CDA65B; --color-accent-deep:#A67A2E; --color-accent-on-dark:#E9C77B;
+  --color-success:#12857c; --color-success-soft:#34c3b5; --color-warning:#B7791F;
+  --color-error:#b4532a; --color-info:#2c4d8a; --color-info-soft:#5b7fb5;
+  --color-focus:#2c77b0;
+  --color-scripture:var(--color-primary);
+  --color-brand-kakao:#FEE500; --color-brand-kakao-foreground:#3A1D1D;
+  /* Spacing */
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px; --space-6:24px; --space-8:32px;
+  --space-10:40px; --space-12:48px; --space-16:64px; --space-20:80px; --space-24:96px; --space-32:128px;
+  --space-xs:var(--space-1); --space-sm:var(--space-2); --space-md:var(--space-4); --space-lg:var(--space-6);
+  --space-xl:var(--space-8); --space-2xl:var(--space-12); --space-3xl:var(--space-16);
+  /* Radius */
+  --radius-sm:6px; --radius-md:10px; --radius-lg:14px; --radius-xl:20px; --radius-pill:9999px;
+  /* Shadow */
+  --shadow-sm:0 1px 2px rgba(20,33,61,.06); --shadow-md:0 6px 18px rgba(40,30,10,.06); --shadow-lg:0 18px 40px rgba(20,33,61,.12);
+  /* Layout (breakpoints: sm 560 · md 760 · lg 900 — CSS 변수는 media query에 못 쓰므로 값으로 사용) */
+  --container-max:1200px; --container-reading:760px; --touch-target:44px;
+  /* Motion · Layers */
+  --transition-fast:.15s ease; --transition-base:.2s ease;
+  --z-header:50; --z-dropdown:60; --z-floating:1100; --z-modal:1200;
+}
+html,body{font-family:var(--font-sans)}
+body{font-weight:var(--weight-regular)}
+button,input,select,textarea,optgroup{font-family:inherit}
+code,pre,kbd,samp{font-family:var(--font-mono)}
+:focus-visible{outline:3px solid var(--color-focus)!important;outline-offset:2px!important}
+.host-acts a,.member .mct a,.bd-chip,.loc-go,.cb-acts button,.cb-more,.gm-x,.tm-i,.pgnav button,.d-settle,.ms-kakao,.dp-others a,.dp-hosp button{min-height:var(--touch-target)}
+.gm-x{min-width:var(--touch-target)}
+.lang,.psnav,.gc-send,.gc-x,.d-more{min-height:var(--touch-target)}
+.psnav,.gc-send,.gc-x{min-width:var(--touch-target)}
+.d-greet{display:inline-flex;align-items:center;min-height:var(--touch-target)}
+.tabs .tab{min-height:40px} /* 예외: 모바일 헤더 높이 — 문서화됨 */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+<style id="a11y-fix">:root{--gold-2:#826028;--color-accent-strong:#826028;--color-text-muted:#5F6573}.hp-n,.mjw-field,.hp-dsec .hp-eye,.hp-house .hp-eye,.hp-house .hp-big .ko>span,.hp-sunday .hp-time small{color:var(--color-accent-strong)!important}.hp-btn.hp-gold{color:var(--color-primary,#14213d)!important}.hp-close h2,.hp-close p{color:var(--color-primary,#14213d)!important}.hp-close h2 *,.hp-close p *{color:inherit!important}.hp-close .hp-ghost{color:var(--color-primary,#14213d)!important;border-color:rgba(20,33,61,.6)!important}.topbar .tabs .tab{min-height:40px!important}.psdots button{position:relative}.psdots button::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}.fc a,.faddr a,.fpart a,.fcopy a{display:inline-block;padding:14px 0;margin:-14px 0}.gc-say{min-width:44px;min-height:44px}.ct .tag{color:var(--color-accent-strong)!important}input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),select{min-height:44px}.wh-ls>summary{display:flex;align-items:center;min-height:44px}</style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-background);color:var(--color-text-primary);font-family:var(--font-sans);font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1040px;margin:0 auto;padding:16px}
+.top img{width:36px;height:36px}.top a{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-weight:700}
+main{max-width:1040px;margin:0 auto;padding:0 16px 96px}
+h1{margin:0;font-size:var(--text-h1);line-height:1.2;letter-spacing:-.02em;font-weight:800;color:var(--color-primary)}
+h2{margin:0;font-size:var(--text-h3);line-height:1.3;font-weight:700;color:var(--color-primary)}
+.hero{padding:32px 0 0}
+.now{margin:0 0 8px;font-size:16px;font-weight:600;color:var(--color-text-secondary)}
+.lead{margin:12px 0 0;max-width:640px;font-size:18px;color:var(--color-text-secondary)}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:20px 0 0}
+.pri{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:var(--radius-pill);background:var(--color-primary);color:var(--color-text-inverse);font-weight:700;text-decoration:none}
+.txt{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px}
+/* 한 해의 띠 */
+.year{margin:32px 0 0}
+.band{position:relative;display:flex;gap:2px;height:20px;margin:0 0 8px}
+.band i{display:block;min-width:3px;background:var(--sc)}.band i:first-child{border-radius:var(--radius-sm) 0 0 var(--radius-sm)}.band i:last-of-type{border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+.band b{position:absolute;top:-6px;bottom:-6px;width:4px;margin-left:-2px;border-radius:2px;background:var(--color-primary);box-shadow:0 0 0 2px var(--color-background)}
+.keys{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0;padding:0;list-style:none;font-size:15px;color:var(--color-text-secondary)}
+.keys li{display:inline-flex;align-items:center;gap:8px}.keys i{width:12px;height:12px;border-radius:3px;background:var(--sc)}
+.keys .on{font-weight:700;color:var(--color-text-primary)}
+section+section{margin-top:56px}
+/* 일정 줄 */
+.rows{margin:12px 0 0;padding:0;list-style:none;border-top:1px solid var(--color-border)}
+.rows li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--color-border)}
+.rows .w{font-weight:700;font-size:16px;white-space:nowrap;color:var(--color-primary)}
+.it+.it{margin-top:8px}.it b{font-weight:700}.it .m{color:var(--color-text-secondary);font-size:16px}
+.it a{text-underline-offset:4px}
+.tag{display:inline-block;margin-right:8px;padding:0 8px;border-radius:var(--radius-sm);font-size:14px;font-weight:600;line-height:24px;color:var(--color-text-inverse);background:var(--sc)}
+/* 달 */
+.mh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mh h2{margin-right:auto}
+.mh button{min-width:44px;min-height:44px;padding:0 12px;border:1px solid var(--color-border);border-radius:var(--radius-pill);background:var(--color-surface);font:inherit;font-size:15px;font-weight:700;color:var(--color-primary);cursor:pointer}
+.mh svg{display:block;width:18px;height:18px;margin:auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dh,.mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dh{margin:16px 0 4px;font-size:14px;font-weight:600;text-align:center;color:var(--color-text-secondary)}
+.c{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:56px;padding:8px;border:1px solid var(--color-border);border-top:4px solid var(--sc);border-radius:var(--radius-sm);background:var(--color-surface);font:inherit;text-align:left;color:var(--color-text-primary);cursor:pointer;overflow:hidden}
+.c .n{font-weight:700;line-height:1.2}.c.past{background:transparent}.c.past .n{color:var(--color-text-muted)}
+.c.today .n{display:inline-grid;place-items:center;min-width:28px;height:28px;margin:-4px 0 0 -4px;border-radius:14px;background:var(--color-primary);color:var(--color-text-inverse)}
+.c[aria-pressed="true"]{outline:2px solid var(--color-primary);outline-offset:1px}
+.c .l{display:none;font-size:13px;line-height:1.35}.c .l.f{font-weight:700;color:var(--sc)}.c .l.r{color:var(--color-text-secondary)}
+.dots{display:flex;gap:4px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--color-primary)}.dots i.f{border-radius:2px;background:var(--sc)}.dots i.r{background:transparent;border:1.5px solid var(--color-text-secondary)}
+.leg{--sc:var(--color-accent);display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0;font-size:14px;color:var(--color-text-secondary)}.leg span.k{display:inline-flex;align-items:center;gap:8px}.leg .dots{display:inline-flex}
+.day{margin:16px 0 0;padding:20px;border:1px solid var(--color-border);border-left:4px solid var(--sc);border-radius:var(--radius-md);background:var(--color-surface)}
+.day h3{margin:0 0 8px;font-size:18px;color:var(--color-primary)}.day p{margin:0}
+@media (min-width:760px){.c{min-height:104px}.c .l{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.c .dots,.leg{display:none}.dh,.mg{gap:8px}.dh{margin-bottom:8px}.rows li{grid-template-columns:160px minmax(0,1fr)}}
+.note{margin:56px 0 0;font-size:15px;color:var(--color-text-secondary)}
+.fail{margin:8px 0 0;font-size:15px;color:var(--color-text-secondary)}
+.en{display:none}body.lang-en .ko{display:none}body.lang-en .en{display:inline}
+.lbtn{min-height:44px;padding:0 16px;border:1px solid var(--color-border);border-radius:var(--radius-pill);background:var(--color-surface);font:inherit;font-size:15px;font-weight:700;color:var(--color-primary);cursor:pointer}
+body.lang-en .ko-i{display:none}.en-i{display:none}body.lang-en .en-i{display:inline-flex}
+</style>
+</head>
+<body>
+<header class="top"><a href="/"><img src="/images/logo-mark.png" alt="" width="36" height="36"><span class="ko">시애틀지구촌교회</span><span class="en">GMC of Greater Seattle</span></a><button type="button" class="lbtn" id="langBtn" lang="en">English</button></header>
+<main id="main">
+<section class="hero"><p class="now" id="now"></p><h1 id="h1"></h1><p class="lead" id="lead"></p><div class="act" id="act"></div>
+<div class="year"><div class="band" id="band" aria-hidden="true"></div><ul class="keys" id="keys"></ul></div></section>
+<section><h2><span class="ko">이번 주</span><span class="en">This week</span></h2><ul class="rows" id="week"></ul></section>
+<section><div class="mh"><h2 id="mt" aria-live="polite"></h2><button type="button" id="mnow"><span class="ko">오늘</span><span class="en">Today</span></button><button type="button" id="mp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="mn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="dh" id="dh" aria-hidden="true"></div><div class="mg" id="mg"></div>
+<div class="leg"><span class="k"><span class="dots"><i class="f"></i></span><span class="ko">절기</span><span class="en">Church year</span></span><span class="k"><span class="dots"><i></i></span><span class="ko">교회 행사</span><span class="en">Church event</span></span><span class="k"><span class="dots"><i class="r"></i></span><span class="ko">매주 모임</span><span class="en">Weekly gathering</span></span></div>
+<div class="day" id="day" aria-live="polite"></div></section>
+<section><h2><span class="ko">다가오는 절기와 행사</span><span class="en">Coming up</span></h2><ul class="rows" id="next"></ul><p class="fail" id="fail" hidden><span class="ko">교회 일정표를 불러오지 못해, 일부 행사가 빠져 있을 수 있습니다.</span><span class="en">The church schedule could not be loaded, so some events may be missing.</span></p></section>
+<p class="note"><span class="ko">절기 날짜는 해마다 부활주일을 기준으로 자동 계산됩니다. 절기 이름은 교회력을 따른 것이며, 그날 따로 모임이 있으면 「교회 행사」로 표시됩니다.</span><span class="en">Dates of the church year are worked out automatically from Easter. A day of the church year does not always mean a gathering; gatherings are listed as church events.</span></p>
+</main>
+<script src="/church-year.js"></script>
+<script>
+(function(){
+var G=window.GMCYear,today=G.today(),S=G.SEASONS,$=function(i){return document.getElementById(i);};
+var MON=['January','February','March','April','May','June','July','August','September','October','November','December'],DK=['일','월','화','수','목','금','토'],DE=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function bi(k,e){return '<span class="ko">'+k+'</span><span class="en">'+e+'</span>';}
+function p(d){return d.split('-').map(Number);}
+function dk(d){return p(d)[1]+'월 '+p(d)[2]+'일 ('+DK[G.dow(d)]+')';}function de(d){return DE[G.dow(d)]+', '+MON[p(d)[1]-1].slice(0,3)+' '+p(d)[2];}
+function en(){return document.body.classList.contains('lang-en');}
+function col(d,f){return f&&f.red?'#a8322f':S[G.season(d).key].c;}
+function bible(r,v){return 'https://www.bible.com/bible/'+(v?'59/'+r[2]+'.ESV':'142/'+r[2]+'.RNKSV');}
+function verse(r){return '<a class="ko" href="'+bible(r,0)+'" target="_blank" rel="noopener">'+r[0]+'</a><a class="en" href="'+bible(r,1)+'" target="_blank" rel="noopener">'+r[1]+'</a>';}
+function feast(f,full){return '<div class="it"><span class="tag" style="--sc:'+col(f.d,f)+'">'+bi('절기','Church year')+'</span><b>'+bi(f.ko,f.en)+'</b><div class="m">'+bi(f.dk,f.de)+(full?' '+verse(f.r):'')+'</div></div>';}
+function event(e){var t=bi(esc(e.ko),esc(e.en));return '<div class="it"><b>'+(e.u?'<a href="'+e.u+'">'+t+'</a>':t)+'</b>'+(e.mk?'<div class="m">'+bi(esc(e.mk),esc(e.me))+'</div>':'')+'</div>';}
+function rows(list,full){var by={},ds=[];list.forEach(function(x){if(!by[x.d]){by[x.d]=[];ds.push(x.d);}by[x.d].push(x);});
+ return ds.sort().map(function(d){return '<li><div class="w">'+bi(dk(d),de(d))+(d===today?'<br>'+bi('오늘','Today'):'')+'</div><div>'+by[d].map(function(x){return x.kind==='feast'?feast(x,full):event(x);}).join('')+'</div></li>';}).join('');}
+
+/* 지금 절기 */
+var se=G.season(today),s=S[se.key],Y=se.year,f0=G.feastsBetween(today,today)[0],sn=G.sundayName(today);
+$('now').innerHTML=bi(p(today)[0]+'년 '+dk(today)+(f0?' · '+f0.ko:sn?' · '+sn.ko:''),de(today)+', '+p(today)[0]+(f0?' · '+f0.en:sn?' · '+sn.en:''));
+$('h1').innerHTML=bi('지금은 '+s.ko+'입니다','This is '+(se.key==='epiphany'||se.key==='pentecost'?'the ':'')+s.en);
+$('lead').innerHTML=bi(s.dk,s.de);
+$('act').innerHTML=(se.key==='advent'?'<a class="pri" href="/advent/">'+bi('오늘의 말씀 문 열기',"Open today's door")+'</a>'
+ :'<a class="pri ko-i" href="'+bible(s.r,0)+'" target="_blank" rel="noopener">'+s.r[0]+' 읽기</a><a class="pri en-i" href="'+bible(s.r,1)+'" target="_blank" rel="noopener">Read '+s.r[1]+'</a>')
+ +(se.key==='christmas'?'<a class="txt" href="/advent/">'+bi('대림절 달력 다시 보기','Revisit the Advent calendar')+'</a>':'');
+var tot=G.diff(Y.start,Y.next);
+$('band').innerHTML=Y.seasons.map(function(x){return '<i style="--sc:'+S[x.key].c+';flex:'+x.days+' 0 0"></i>';}).join('')+'<b style="left:'+((G.diff(Y.start,today)+.5)/tot*100)+'%"></b>';
+$('keys').innerHTML=Y.seasons.map(function(x){var on=x.key===se.key;return '<li style="--sc:'+S[x.key].c+'"'+(on?' class="on" aria-current="true"':'')+'><i></i><span>'+bi(S[x.key].ko+' '+p(x.start)[1]+'.'+p(x.start)[2]+(on?' · 지금':''),S[x.key].en+' '+MON[p(x.start)[1]-1].slice(0,3)+' '+p(x.start)[2]+(on?' · now':''))+'</span></li>';}).join('');
+
+/* 달 */
+var cy=p(today)[0],cm=p(today)[1],sel=today;
+function month(){
+ var a=G.ymd(cy,cm,1),n=new Date(Date.UTC(cy,cm,0)).getUTCDate(),h='';
+ $('mt').innerHTML=bi(cy+'년 '+cm+'월',MON[cm-1]+' '+cy);
+ for(var i=1;i<=n;i++){var d=G.ymd(cy,cm,i),f=G.feastsBetween(d,d)[0],ev=G.eventsOn(d);
+  h+='<button type="button" class="c'+(d<today?' past':'')+(d===today?' today':'')+'" data-d="'+d+'" aria-pressed="'+(d===sel)+'" style="--sc:'+col(d,f)+(i===1?';grid-column:'+(G.dow(a)+1):'')+'" aria-label="'+esc(en()?[de(d),f&&f.en].concat(ev.map(function(e){return e.en;})).filter(Boolean).join(', '):[dk(d),f&&f.ko].concat(ev.map(function(e){return e.ko;})).filter(Boolean).join(', '))+'"><span class="n">'+i+'</span><span class="dots">'+(f?'<i class="f"></i>':'')+ev.map(function(e){return '<i'+(e.kind==='regular'?' class="r"':'')+'></i>';}).join('')+'</span>'
+   +(f?'<span class="l f">'+(en()?f.en:f.ko)+'</span>':'')+ev.map(function(e){return '<span class="l'+(e.kind==='regular'?' r':'')+'">'+esc(en()?e.en:e.ko)+'</span>';}).join('')+'</button>';}
+ $('mg').innerHTML=h;
+}
+function day(){var f=G.feastsBetween(sel,sel),ev=G.eventsOn(sel),k=S[G.season(sel).key],n=G.sundayName(sel),named=n&&!f.length;
+ $('day').style.setProperty('--sc',col(sel,f[0]));
+ $('day').innerHTML='<h3>'+bi(dk(sel)+' · '+(named?n.ko:k.ko),de(sel)+' · '+(named?n.en:k.en))+'</h3>'+(f.map(function(x){return feast(x,true);}).join('')+ev.map(event).join('')||'<p>'+bi('이날은 등록된 모임이 없습니다.','No gatherings are listed for this day.')+'</p>');}
+function go(n){var t=cm-1+n;cy+=Math.floor(t/12);cm=((t%12)+12)%12+1;month();}
+$('mp').onclick=function(){go(-1);};$('mn').onclick=function(){go(1);};
+$('mnow').onclick=function(){cy=p(today)[0];cm=p(today)[1];sel=today;month();day();};
+$('mg').onclick=function(e){var b=e.target.closest('.c');if(!b)return;sel=b.getAttribute('data-d');[].forEach.call($('mg').children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});day();};
+
+function lists(){
+ var sun=G.add(today,-G.dow(today)),w=[];for(var i=0;i<7;i++){var d=G.add(sun,i);w=w.concat(G.feastsBetween(d,d),G.eventsOn(d));}
+ $('week').innerHTML=rows(w,true);
+ /* 이번 주 뒤로 열 가지. 여러 날 이어지는 기도회는 첫날 한 줄로 */
+ var from=G.add(sun,7),runs={},ev=G.specials(from,G.add(from,365)).filter(function(e){if(!e.run)return true;if(runs[e.run])return false;runs[e.run]=1;
+   var all=G.specials(e.d,G.add(e.d,40)).filter(function(x){return x.run===e.run;}),z=all[all.length-1].d;e.ko=e.ko.replace(/ \d+일차$/,'');e.en=e.en.replace(/, day \d+$/,'');if(z!==e.d){e.ko+=' ('+dk(z)+'까지)';e.en+=' (through '+de(z)+')';}return true;});
+ $('next').innerHTML=rows(G.feastsBetween(from,G.add(from,365)).concat(ev).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0;}).slice(0,10),false);
+}
+function lang(){$('dh').innerHTML=(en()?DE:DK).map(function(x){return '<span>'+x+'</span>';}).join('');$('mp').setAttribute('aria-label',en()?'Previous month':'이전 달');$('mn').setAttribute('aria-label',en()?'Next month':'다음 달');month();}
+document.addEventListener('gmc-lang',lang);
+lang();day();lists();
+G.loadSheet(function(ok){$('fail').hidden=ok;if(ok){month();day();lists();}});
+/* 자정이 지나 다시 열면 새 날짜로 */
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&G.today()!==today)location.reload();});
+})();
+</script>
+<script id="gmcLangSync">/* 언어: 전에 고른 것 → 브라우저 언어 (홈페이지와 같은 gmc-lang) */
+(function(){var K='gmc-lang',l='';try{l=localStorage.getItem(K)||'';}catch(_){}if(l!=='ko'&&l!=='en')l=/^ko/i.test(navigator.language||'ko')?'ko':'en';
+function set(v,save){document.body.classList.toggle('lang-en',v==='en');document.documentElement.lang=v;var t=document.getElementById('langBtn');t.textContent=v==='en'?'한국어':'English';t.setAttribute('lang',v==='en'?'ko':'en');if(save)try{localStorage.setItem(K,v);}catch(_){}document.dispatchEvent(new Event('gmc-lang'));}
+document.getElementById('langBtn').onclick=function(){set(document.body.classList.contains('lang-en')?'ko':'en',true);};set(l,false);})();</script>
+<script id="home-btn" src="/home-btn.js" defer></script>
+<script id="gmc-autoupdate">(function(){
+if(!window.fetch)return;
+var PV='20261229-025327',V0=null,SW='serviceWorker' in navigator,had=SW&&!!navigator.serviceWorker.controller,going=false;
+function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='search')return true;
+var f=document.querySelectorAll('textarea,input:not([type=hidden]):not([type=search]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit])');
+for(var i=0;i<f.length;i++){if(f[i].value&&f[i].value!==f[i].defaultValue)return true;}return false;}
+function reload(force){if(going||busy())return;try{var t=+sessionStorage.getItem('gmc-au')||0;if(!force&&Date.now()-t<15000)return;sessionStorage.setItem('gmc-au',Date.now());}catch(_){}
+going=true;var done=function(){location.reload();};fetch(location.href,{cache:'reload',credentials:'same-origin'}).then(done,done);}
+if(SW)navigator.serviceWorker.addEventListener('controllerchange',function(){if(had)reload();had=true;});
+function upd(){if(!SW)return Promise.resolve();return navigator.serviceWorker.getRegistration().then(function(g){if(g)return g.update();}).catch(function(){});}
+function stale(v){try{var k='gmc-au-v',s=(sessionStorage.getItem(k)||'').split('|');var n=s[0]===v?+s[1]||0:0;if(n>=2)return;sessionStorage.setItem(k,v+'|'+(n+1));}catch(_){return;}
+upd().then(function(){reload(true);});}
+function check(){fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+if(!j||!j.v)return;if(V0===null){V0=j.v;if(PV.indexOf('__')<0&&j.v>PV)stale(j.v);return;}
+if(j.v!==V0){V0=j.v;upd().then(function(){setTimeout(reload,1500);});}}).catch(function(){});}
+function start(){if(SW)navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(g){g.update();}).catch(function(){});check();}
+if(document.readyState==='complete')start();else window.addEventListener('load',start);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check();});
+window.addEventListener('pageshow',function(e){if(e.persisted)check();});
+window.addEventListener('online',check);
+setInterval(function(){if(document.visibilityState==='visible')check();},5*60*1000);
+})();</script>
+</body>
+</html>

@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>대림절 달력 · 시애틀지구촌교회</title>
-<meta name="description" content="대림절 첫째 주일부터 성탄절까지, 하루에 하나씩 여는 말씀의 문">
+<meta name="description" content="대림절 첫째 주일부터 성탄절까지, 하루에 하나씩 여는 말씀의 문 · One door of Scripture a day through Advent">
 <meta name="theme-color" content="#14213d">
 <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192-r.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
-:root{--color-primary:var(--color-primary);--color-accent:var(--color-accent);}
 html:root{--color-accent-strong:#7A5A23}
 :root{--color-background:var(--color-background);--color-surface:#ffffff;--color-border:var(--color-border);
 --color-text-primary:var(--color-text-primary);--color-text-secondary:var(--color-text-secondary);--color-focus:#2c77b0;--font-sans:'Geist','Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
@@ -22,7 +21,8 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--color-focus);outline-offset:2px}
 .top{display:flex;align-items:center;gap:12px;max-width:1040px;margin:0 auto;padding:16px}
 .top img{width:36px;height:36px}.top a{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-weight:700}
-.top .back{margin-left:auto;padding:0 16px;border:1px solid var(--color-border);border-radius:var(--radius-pill);background:var(--color-surface);font-size:14px}
+.top .lbtn{margin-left:auto}
+.top .back{padding:0 16px;border:1px solid var(--color-border);border-radius:var(--radius-pill);background:var(--color-surface);font-size:14px}
 main{max-width:1040px;margin:0 auto;padding:0 16px 80px}
 .hero{padding:32px 0 8px}
 .eye{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--color-accent-strong);display:flex;align-items:center;gap:12px}
@@ -46,7 +46,8 @@ font:inherit;color:var(--color-text-primary);text-align:left;cursor:pointer;tran
 .door[disabled] .bar{opacity:.35}
 .door.seen{background:color-mix(in srgb,var(--tc) 8%,var(--color-surface))}
 .door.today{border:2px solid var(--tc);box-shadow:0 8px 22px rgba(20,33,61,.12)}
-.door.today .d::after{content:" 오늘";color:var(--tc);font-weight:700}
+.door .td{color:var(--tc);font-weight:700}.door.on .td{color:inherit}
+.en-f{display:none!important}body.lang-en .ko-f{display:none!important}body.lang-en .en-f{display:flex!important}
 .door.on{background:var(--tc);color:var(--color-text-inverse);border-color:var(--tc)}.door.on .d{color:rgba(255,255,255,.85)}
 .door .lk{width:16px;height:16px;align-self:flex-end;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.6}
 .panel{margin:20px 0 0;padding:28px 24px;border-radius:var(--radius-xl);background:var(--color-primary);color:var(--color-background);box-shadow:0 18px 40px rgba(20,33,61,.18)}
@@ -60,6 +61,8 @@ font:inherit;color:var(--color-text-primary);text-align:left;cursor:pointer;tran
 .btns .k{background:var(--color-accent);color:var(--color-primary)}.btns .e{border:1px solid rgba(246,241,231,.4);color:var(--color-text-inverse)}
 .note{margin:28px 0 0;font-size:14px;color:var(--color-text-secondary)}
 @media (prefers-reduced-motion:reduce){.door{transition:none}.door:hover:not([disabled]){transform:none}}
+.en{display:none}body.lang-en .ko{display:none}body.lang-en .en{display:inline}
+.lbtn{min-height:44px;padding:0 16px;border:1px solid var(--color-border);border-radius:var(--radius-pill);background:var(--color-surface);font:inherit;font-size:15px;font-weight:700;color:var(--color-primary);cursor:pointer}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap">
 <style id="hebron-ds">
@@ -124,61 +127,103 @@ code,pre,kbd,samp{font-family:var(--font-mono)}
 </style>
 <style id="a11y-fix">:root{--gold-2:#826028;--color-accent-strong:#826028;--color-text-muted:#5F6573}.hp-n,.mjw-field,.hp-dsec .hp-eye,.hp-house .hp-eye,.hp-house .hp-big .ko>span,.hp-sunday .hp-time small{color:var(--color-accent-strong)!important}.hp-btn.hp-gold{color:var(--color-primary,#14213d)!important}.hp-close h2,.hp-close p{color:var(--color-primary,#14213d)!important}.hp-close h2 *,.hp-close p *{color:inherit!important}.hp-close .hp-ghost{color:var(--color-primary,#14213d)!important;border-color:rgba(20,33,61,.6)!important}.topbar .tabs .tab{min-height:40px!important}.psdots button{position:relative}.psdots button::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}.fc a,.faddr a,.fpart a,.fcopy a{display:inline-block;padding:14px 0;margin:-14px 0}.gc-say{min-width:44px;min-height:44px}.ct .tag{color:var(--color-accent-strong)!important}input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),select{min-height:44px}.wh-ls>summary{display:flex;align-items:center;min-height:44px}</style></head>
 <body>
-<header class="top"><a href="/"><img src="/images/logo-mark.png" alt="" width="36" height="36"><span>시애틀지구촌교회</span></a><a class="back" href="/">홈으로</a></header>
+<header class="top"><a href="/"><img src="/images/logo-mark.png" alt="" width="36" height="36"><span class="ko">시애틀지구촌교회</span><span class="en">GMC of Greater Seattle</span></a><button type="button" class="lbtn" id="langBtn" lang="en">English</button></header>
 <main id="main">
 <section class="hero">
-<div class="eye">대림절 · ADVENT 2026</div>
-<h1>하루에 하나, 말씀의 문을 엽니다</h1>
-<p class="lead">대림절 첫째 주일(11월 29일)부터 성탄절까지 스물일곱 날입니다. 그날의 문을 열고, 말씀을 읽고, 질문 하나를 온 가족이 함께 나눠 보십시오.</p>
-<ul class="weeks" aria-label="주별 주제">
-<li><i style="background:var(--t-hope)"></i>첫째 주 · 소망</li><li><i style="background:var(--t-peace)"></i>둘째 주 · 평화</li>
-<li><i style="background:var(--t-joy)"></i>셋째 주 · 기쁨</li><li><i style="background:var(--t-love)"></i>넷째 주 · 사랑</li><li><i style="background:var(--t-xmas)"></i>성탄</li></ul>
+<div class="eye"><span class="ko">대림절</span><span class="en">ADVENT</span> <span id="yr"></span></div>
+<h1><span class="ko">하루에 하나, 말씀의 문을 엽니다</span><span class="en">One door of Scripture a day</span></h1>
+<p class="lead" id="lead"></p>
+<ul class="weeks" aria-label="주별 주제 · Weekly themes">
+<li><i style="background:var(--t-hope)"></i><span class="ko">첫째 주 · 소망</span><span class="en">Week 1 · Hope</span></li><li><i style="background:var(--t-peace)"></i><span class="ko">둘째 주 · 평화</span><span class="en">Week 2 · Peace</span></li>
+<li><i style="background:var(--t-joy)"></i><span class="ko">셋째 주 · 기쁨</span><span class="en">Week 3 · Joy</span></li><li><i style="background:var(--t-love)"></i><span class="ko">넷째 주 · 사랑</span><span class="en">Week 4 · Love</span></li><li><i style="background:var(--t-xmas)"></i><span class="ko">성탄</span><span class="en">Christmas</span></li></ul>
 <p class="wait" id="wait" hidden></p>
 </section>
 <div class="grid" id="grid"></div>
 <section class="panel" id="panel" hidden aria-live="polite"></section>
-<p class="note">성경: 새번역(대한성서공회) · ESV(Crossway). 본문은 링크를 눌러 원문으로 읽으실 수 있습니다.</p>
+<p class="note"><a href="/calendar/"><span class="ko">교회력 달력에서 한 해 전체 보기</span><span class="en">See the whole year on the church calendar</span></a></p>
+<p class="note"><span class="ko">성경 본문은 새번역과 ESV로 읽으실 수 있습니다.</span><span class="en">Scripture links open in the ESV and in the Korean New Translation.</span></p>
 </main>
+<script src="/church-year.js"></script>
 <script>
 (function(){
-var DAYS=[["2026-11-29", "소망", "이사야 9:2", "ISA.9.2", "어둠 속에서 작은 빛을 본 순간이 있었나요?"], ["2026-11-30", "소망", "이사야 9:6-7", "ISA.9.6-7", "예수님을 부르는 이름 가운데 오늘 내 마음에 가장 와닿는 이름은 무엇인가요?"], ["2026-12-01", "소망", "예레미야 33:14-16", "JER.33.14-16", "하나님이 하신 약속 가운데 내가 기다리는 것은 무엇인가요?"], ["2026-12-02", "소망", "이사야 40:1-5", "ISA.40.1-5", "요즘 위로가 필요한 사람은 누구인가요? 오늘 한마디 건네 볼까요?"], ["2026-12-03", "소망", "이사야 40:28-31", "ISA.40.28-31", "지칠 때 나는 무엇으로 다시 힘을 얻나요?"], ["2026-12-04", "소망", "미가 5:2", "MIC.5.2", "작고 보잘것없어 보이는 곳에서 하나님이 일하신 것을 본 적이 있나요?"], ["2026-12-05", "소망", "이사야 11:1-5", "ISA.11.1-5", "잘린 그루터기에서 새싹이 나듯, 다시 시작하고 싶은 일이 있나요?"], ["2026-12-06", "평화", "이사야 2:2-4", "ISA.2.2-4", "내 손에 들린 칼을 보습으로 바꾼다면, 무엇을 내려놓고 싶나요?"], ["2026-12-07", "평화", "이사야 11:6-9", "ISA.11.6-9", "우리 집과 목장에서 함께 앉기 어려운 사이가 있다면, 오늘 무엇을 해 볼 수 있을까요?"], ["2026-12-08", "평화", "누가복음 1:26-38", "LUK.1.26-38", "마리아처럼 하나님의 말씀에 나를 맡기기 어려운 부분은 무엇인가요?"], ["2026-12-09", "평화", "누가복음 1:39-45", "LUK.1.39-45", "기쁜 소식을 가장 먼저 나누고 싶은 사람은 누구인가요?"], ["2026-12-10", "평화", "누가복음 1:46-55", "LUK.1.46-55", "올해 하나님이 내게 해 주신 큰일 하나를 적어 볼까요?"], ["2026-12-11", "평화", "누가복음 1:67-79", "LUK.1.67-79", "이번 주 내가 걷고 싶은 평화의 길은 어디인가요?"], ["2026-12-12", "평화", "말라기 3:1", "MAL.3.1", "예수님을 맞이하려고 내 마음에서 먼저 치우고 싶은 것은 무엇인가요?"], ["2026-12-13", "기쁨", "이사야 35:1-10", "ISA.35.1-10", "메마른 광야 같던 시간에 꽃이 핀 경험이 있나요?"], ["2026-12-14", "기쁨", "스바냐 3:14-17", "ZEP.3.14-17", "하나님이 나 때문에 기뻐하신다는 말을 들으면 어떤 마음이 드나요?"], ["2026-12-15", "기쁨", "마태복음 1:18-25", "MAT.1.18-25", "요셉처럼 조용히 순종해야 했던 때가 있었나요?"], ["2026-12-16", "기쁨", "이사야 7:14", "ISA.7.14", "하나님이 우리와 함께 계신다는 것을 오늘 언제 느꼈나요?"], ["2026-12-17", "기쁨", "시편 98:4-9", "PSA.98.4-9", "오늘 하나님께 드리고 싶은 노래는 무엇인가요? 함께 불러 볼까요?"], ["2026-12-18", "기쁨", "이사야 61:1-3", "ISA.61.1-3", "우리 이웃 가운데 기쁜 소식이 필요한 사람은 누구인가요?"], ["2026-12-19", "기쁨", "로마서 15:13", "ROM.15.13", "소망이 넘치는 사람은 어떤 얼굴일까요? 그 얼굴로 누구를 만나고 싶나요?"], ["2026-12-20", "사랑", "요한복음 3:16-17", "JHN.3.16-17", "내가 받은 하나님의 사랑을 한 문장으로 말해 볼까요?"], ["2026-12-21", "사랑", "요한일서 4:9-10", "1JN.4.9-10", "사랑을 먼저 받았던 기억 하나를 나눠 볼까요?"], ["2026-12-22", "사랑", "갈라디아서 4:4-7", "GAL.4.4-7", "하나님의 자녀라는 이름이 오늘 내게 어떤 힘이 되나요?"], ["2026-12-23", "사랑", "빌립보서 2:5-8", "PHP.2.5-8", "예수님처럼 낮아져서 섬길 수 있는 자리는 어디인가요?"], ["2026-12-24", "사랑", "누가복음 2:1-7", "LUK.2.1-7", "방이 없어 구유에 누이신 예수님 — 내 마음에 그분을 위한 자리는 넉넉한가요?"], ["2026-12-25", "성탄", "누가복음 2:8-14", "LUK.2.8-14", "성탄을 축하합니다. 오늘 누구에게 이 기쁜 소식을 전하고 싶나요?"]];
-var TC={'소망':'var(--t-hope)','평화':'var(--t-peace)','기쁨':'var(--t-joy)','사랑':'var(--t-love)','성탄':'var(--t-xmas)'};
-var preview=/[?&]preview=1\b/.test(location.search);
-function pad(n){return ('0'+n).slice(-2);}
-var now=new Date(), today=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+/* 해마다 저절로 바뀝니다. 대림절 첫째 주일은 church-year.js 가 계산하고, 넷째 주는 해마다 1~7일로 길이가 달라 mid 에서 필요한 만큼만 씁니다.
+   한 줄 = [한글 본문, 영어 본문, bible.com 약어, 한글 질문, 영어 질문] */
+var B={"weeks": [["이사야 9:2", "Isaiah 9:2", "ISA.9.2", "어둠 속에서 작은 빛을 본 순간이 있었나요?", "When have you seen a small light in the dark?"],
+["이사야 9:6-7", "Isaiah 9:6-7", "ISA.9.6-7", "예수님을 부르는 이름 가운데 오늘 내 마음에 가장 와닿는 이름은 무엇인가요?", "Of the names given to Jesus, which one speaks to you most today?"],
+["예레미야 33:14-16", "Jeremiah 33:14-16", "JER.33.14-16", "하나님이 하신 약속 가운데 내가 기다리는 것은 무엇인가요?", "Which of God's promises are you waiting for?"],
+["이사야 40:1-5", "Isaiah 40:1-5", "ISA.40.1-5", "요즘 위로가 필요한 사람은 누구인가요? 오늘 한마디 건네 볼까요?", "Who needs comfort these days? Could you say a kind word to them today?"],
+["이사야 40:28-31", "Isaiah 40:28-31", "ISA.40.28-31", "지칠 때 나는 무엇으로 다시 힘을 얻나요?", "When you are worn out, where do you find strength again?"],
+["미가 5:2", "Micah 5:2", "MIC.5.2", "작고 보잘것없어 보이는 곳에서 하나님이 일하신 것을 본 적이 있나요?", "Have you seen God at work in a place that looked small and unimportant?"],
+["이사야 11:1-5", "Isaiah 11:1-5", "ISA.11.1-5", "잘린 그루터기에서 새싹이 나듯, 다시 시작하고 싶은 일이 있나요?", "Like a new shoot from a cut stump, is there something you would like to begin again?"],
+["이사야 2:2-4", "Isaiah 2:2-4", "ISA.2.2-4", "내 손에 들린 칼을 보습으로 바꾼다면, 무엇을 내려놓고 싶나요?", "If the sword in your hand became a plow, what would you like to lay down?"],
+["이사야 11:6-9", "Isaiah 11:6-9", "ISA.11.6-9", "우리 집과 목장에서 함께 앉기 어려운 사이가 있다면, 오늘 무엇을 해 볼 수 있을까요?", "Is there someone who is hard to sit with, at home or in your house church? What could you try today?"],
+["누가복음 1:26-38", "Luke 1:26-38", "LUK.1.26-38", "마리아처럼 하나님의 말씀에 나를 맡기기 어려운 부분은 무엇인가요?", "Like Mary, is there a part of your life that is hard to entrust to God's word?"],
+["누가복음 1:39-45", "Luke 1:39-45", "LUK.1.39-45", "기쁜 소식을 가장 먼저 나누고 싶은 사람은 누구인가요?", "Who is the first person you would share good news with?"],
+["누가복음 1:46-55", "Luke 1:46-55", "LUK.1.46-55", "올해 하나님이 내게 해 주신 큰일 하나를 적어 볼까요?", "Can you write down one great thing God has done for you this year?"],
+["누가복음 1:67-79", "Luke 1:67-79", "LUK.1.67-79", "이번 주 내가 걷고 싶은 평화의 길은 어디인가요?", "Where is the path of peace you want to walk this week?"],
+["말라기 3:1", "Malachi 3:1", "MAL.3.1", "예수님을 맞이하려고 내 마음에서 먼저 치우고 싶은 것은 무엇인가요?", "What would you like to clear from your heart first, to welcome Jesus?"],
+["이사야 35:1-10", "Isaiah 35:1-10", "ISA.35.1-10", "메마른 광야 같던 시간에 꽃이 핀 경험이 있나요?", "Have you known a dry, desert time when a flower bloomed?"],
+["스바냐 3:14-17", "Zephaniah 3:14-17", "ZEP.3.14-17", "하나님이 나 때문에 기뻐하신다는 말을 들으면 어떤 마음이 드나요?", "How does it feel to hear that God rejoices over you?"],
+["마태복음 1:18-25", "Matthew 1:18-25", "MAT.1.18-25", "요셉처럼 조용히 순종해야 했던 때가 있었나요?", "Have you had a time when, like Joseph, you had to obey quietly?"],
+["이사야 7:14", "Isaiah 7:14", "ISA.7.14", "하나님이 우리와 함께 계신다는 것을 오늘 언제 느꼈나요?", "When did you notice today that God is with us?"],
+["시편 98:4-9", "Psalm 98:4-9", "PSA.98.4-9", "오늘 하나님께 드리고 싶은 노래는 무엇인가요? 함께 불러 볼까요?", "What song would you like to sing to God today? Shall we sing it together?"],
+["이사야 61:1-3", "Isaiah 61:1-3", "ISA.61.1-3", "우리 이웃 가운데 기쁜 소식이 필요한 사람은 누구인가요?", "Who among our neighbors needs good news?"],
+["로마서 15:13", "Romans 15:13", "ROM.15.13", "소망이 넘치는 사람은 어떤 얼굴일까요? 그 얼굴로 누구를 만나고 싶나요?", "What does the face of someone overflowing with hope look like? Who would you like to meet with that face?"]], "sun4": ["요한복음 3:16-17", "John 3:16-17", "JHN.3.16-17", "내가 받은 하나님의 사랑을 한 문장으로 말해 볼까요?", "Can you put the love God has given you into one sentence?"], "mid": [["요한일서 4:9-10", "1 John 4:9-10", "1JN.4.9-10", "사랑을 먼저 받았던 기억 하나를 나눠 볼까요?", "Can you share one memory of being loved first?"],
+["갈라디아서 4:4-7", "Galatians 4:4-7", "GAL.4.4-7", "하나님의 자녀라는 이름이 오늘 내게 어떤 힘이 되나요?", "What strength does the name \"child of God\" give you today?"],
+["빌립보서 2:5-8", "Philippians 2:5-8", "PHP.2.5-8", "예수님처럼 낮아져서 섬길 수 있는 자리는 어디인가요?", "Where could you stoop low and serve, as Jesus did?"],
+["요한복음 1:9-14", "John 1:9-14", "JHN.1.9-14", "빛으로 오신 예수님을 오늘 누구와 함께 맞이하고 싶나요?", "With whom would you like to welcome Jesus, the light, today?"],
+["로마서 8:31-39", "Romans 8:31-39", "ROM.8.31-39", "아무것도 끊을 수 없는 사랑이 오늘 내게 어떤 위로가 되나요?", "How does a love that nothing can separate us from comfort you today?"]], "eve": ["누가복음 2:1-7", "Luke 2:1-7", "LUK.2.1-7", "방이 없어 구유에 누이신 예수님 — 내 마음에 그분을 위한 자리는 넉넉한가요?", "There was no room, so Jesus was laid in a manger. Is there plenty of room for him in your heart?"], "xmas": ["누가복음 2:8-14", "Luke 2:8-14", "LUK.2.8-14", "성탄을 축하합니다. 오늘 누구에게 이 기쁜 소식을 전하고 싶나요?", "Merry Christmas. Who would you like to share this good news with today?"]};
+var G=window.GMCYear,today=G.today(),preview=/[?&]preview=1\b/.test(location.search);
+var T={hope:['소망','Hope','var(--t-hope)'],peace:['평화','Peace','var(--t-peace)'],joy:['기쁨','Joy','var(--t-joy)'],love:['사랑','Love','var(--t-love)'],xmas:['성탄','Christmas','var(--t-xmas)']};
+var MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+/* 1월 6일까지는 지난 성탄의 문을 다시 볼 수 있고, 그다음부터는 다음 대림절을 보여 줍니다. ?year=2026 으로 지난 해도 봅니다. */
+var y=+today.slice(0,4),qy=(location.search.match(/[?&]year=(\d{4})\b/)||[])[1];if(qy&&+qy>=2026)y=+qy;else if(today.slice(5)<='01-06'&&y>2026)y--;
+function build(y){var s=G.advent(y),x=G.ymd(y,12,25),n=G.diff(s,x)+1,out=[],k=['hope','peace','joy'];
+ for(var i=0;i<n;i++){var d=G.add(s,i),r,t=i<21?k[Math.floor(i/7)]:'love';
+  if(d===x){r=B.xmas;t='xmas';}else if(d===G.add(x,-1))r=B.eve;else if(i<21)r=B.weeks[i];else if(i===21)r=B.sun4;else r=B.mid[i-22];
+  out.push({d:d,t:t,r:r});}return out;}
+var DAYS=build(y);window.__ADVENT=build;
 var seen={};try{seen=JSON.parse(localStorage.getItem('gmc-advent-seen')||'{}')||{};}catch(_){}
 function save(){try{localStorage.setItem('gmc-advent-seen',JSON.stringify(seen));}catch(_){}}
-function md(iso){var p=iso.split('-');return (+p[1])+'월 '+(+p[2])+'일';}
-function sd(iso){var p=iso.split('-');return (+p[1])+'.'+(+p[2]);}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-var grid=document.getElementById('grid'), panel=document.getElementById('panel'), cur=-1;
+function p(d){return d.split('-').map(Number);}
+function md(d){return p(d)[1]+'월 '+p(d)[2]+'일';}function me(d){return MON[p(d)[1]-1]+' '+p(d)[2];}
+function sd(d){return p(d)[1]+'.'+p(d)[2];}
+function bi(k,e){return '<span class="ko">'+k+'</span><span class="en">'+e+'</span>';}
+function en(){return document.body.classList.contains('lang-en');}
+var NUM=['스물세','스물네','스물다섯','스물여섯','스물일곱','스물여덟','스물아홉'][DAYS.length-23];
+document.getElementById('yr').textContent=y;
+document.getElementById('lead').innerHTML=bi('대림절 첫째 주일('+md(DAYS[0].d)+')부터 성탄절까지 '+NUM+' 날입니다. 그날의 문을 열고, 말씀을 읽고, 질문 하나를 온 가족이 함께 나눠 보십시오.',
+ DAYS.length+' days, from the First Sunday of Advent ('+me(DAYS[0].d)+') to Christmas Day. Open the door for the day, read the Scripture, and share one question with your family.');
+var grid=document.getElementById('grid'),panel=document.getElementById('panel');
 var LOCK='<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
 DAYS.forEach(function(d,i){
-  var open=preview||d[0]<=today, b=document.createElement('button');
-  b.type='button';b.className='door';b.style.setProperty('--tc',TC[d[1]]);
-  b.innerHTML='<span class="bar"></span><span class="n">'+(i+1)+'</span><span class="d">'+sd(d[0])+'</span>'+(open?'':LOCK);
-  if(!open){b.disabled=true;b.setAttribute('aria-label',(i+1)+' '+sd(d[0])+' · '+md(d[0])+'에 열립니다');}
-  else{b.setAttribute('aria-label',(i+1)+' '+sd(d[0])+' · '+d[1]+' · '+md(d[0]));b.setAttribute('aria-controls','panel');b.setAttribute('aria-expanded','false');b.onclick=function(){show(i);};}
-  if(d[0]===today)b.classList.add('today');if(seen[d[0]])b.classList.add('seen');
-  grid.appendChild(b);
-});
-function show(i){
-  var d=DAYS[i], bs=grid.querySelectorAll('.door');
+  var open=preview||d.d<=today,b=document.createElement('button');
+  b.type='button';b.className='door';b.style.setProperty('--tc',T[d.t][2]);
+  b.innerHTML='<span class="bar"></span><span class="n">'+(i+1)+'</span><span class="d">'+sd(d.d)+(d.d===today?' <b class="td">'+bi('오늘','Today')+'</b>':'')+'</span>'+(open?'':LOCK);
+  if(!open)b.disabled=true;else{b.setAttribute('aria-controls','panel');b.setAttribute('aria-expanded','false');b.onclick=function(){show(i);};}
+  if(d.d===today)b.classList.add('today');if(seen[d.d])b.classList.add('seen');grid.appendChild(b);});
+function labels(){grid.querySelectorAll('.door').forEach(function(b,i){var d=DAYS[i];
+  b.setAttribute('aria-label',en()?'Door '+(i+1)+', '+me(d.d)+(b.disabled?', not open yet':', '+T[d.t][1]):(i+1)+'번째 문, '+md(d.d)+(b.disabled?'에 열립니다':', '+T[d.t][0]));});}
+function show(i,quiet){
+  var d=DAYS[i],r=d.r,bs=grid.querySelectorAll('.door');
   bs.forEach(function(x,k){x.classList.toggle('on',k===i);if(!x.disabled)x.setAttribute('aria-expanded',k===i?'true':'false');});
-  panel.style.background=TC[d[1]].indexOf('xmas')>-1?'var(--color-primary)':'';
-  panel.innerHTML='<div class="pe">'+(i+1)+'번째 문 · '+md(d[0])+' · '+esc(d[1])+'</div><h2>'+esc(d[2])+'</h2>'
-    +'<p class="ql">함께 나눌 질문</p><p class="q">'+esc(d[4])+'</p>'
-    +'<div class="btns"><a class="k" href="https://www.bible.com/ko/bible/142/'+d[3]+'.RNKSV" target="_blank" rel="noopener">새번역으로 읽기</a>'
-    +'<a class="e" href="https://www.bible.com/bible/59/'+d[3]+'.ESV" target="_blank" rel="noopener">ESV로 읽기</a></div>';
-  panel.hidden=false;seen[d[0]]=1;save();bs[i].classList.add('seen');cur=i;
-  if(panel.getBoundingClientRect().top>innerHeight*0.6)panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+  function link(c,v){return '<a class="'+c+'" href="https://www.bible.com/bible/'+(v?'59/'+r[2]+'.ESV':'142/'+r[2]+'.RNKSV')+'" target="_blank" rel="noopener">'+(v?bi('ESV로 읽기','Read in the ESV'):bi('새번역으로 읽기','Read in Korean'))+'</a>';}
+  panel.innerHTML='<div class="pe">'+bi((i+1)+'번째 문 · '+md(d.d)+' · '+T[d.t][0],'Door '+(i+1)+' · '+me(d.d)+' · '+T[d.t][1])+'</div><h2>'+bi(r[0],r[1])+'</h2>'
+    +'<p class="ql">'+bi('함께 나눌 질문','A question to share')+'</p><p class="q">'+bi(r[3],r[4])+'</p>'
+    +'<div class="btns ko-f">'+link('k',0)+link('e',1)+'</div><div class="btns en-f">'+link('k',1)+link('e',0)+'</div>';
+  panel.hidden=false;seen[d.d]=1;save();bs[i].classList.add('seen');
+  if(!quiet&&panel.getBoundingClientRect().top>innerHeight*0.6)panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
 }
 var w=document.getElementById('wait');
-if(!preview&&today<DAYS[0][0]){var days=Math.ceil((new Date(DAYS[0][0]+'T00:00:00')-new Date(today+'T00:00:00'))/864e5);w.innerHTML='<b>'+md(DAYS[0][0])+'</b>, 첫 문이 열립니다. 앞으로 '+days+'일 남았습니다.';w.hidden=false;}
-var ti=-1;DAYS.forEach(function(d,i){if(d[0]<=today||preview)ti=i;});if(preview)ti=DAYS.findIndex(function(d){return d[0]===today;});
-if(ti>=0&&(preview||DAYS[ti][0]===today))show(ti);
+if(!preview&&today<DAYS[0].d){var n=G.diff(today,DAYS[0].d);w.innerHTML=bi('<b>'+md(DAYS[0].d)+'</b>, 첫 문이 열립니다. 앞으로 '+n+'일 남았습니다.','The first door opens on <b>'+me(DAYS[0].d)+'</b>, in '+n+(n===1?' day.':' days.'));w.hidden=false;}
+DAYS.forEach(function(d,i){if(d.d===today)show(i,true);});
+document.addEventListener('gmc-lang',labels);labels();
 })();
 </script>
+<script id="gmcLangSync">/* 언어: 전에 고른 것 → 브라우저 언어 (홈페이지와 같은 gmc-lang) */
+(function(){var K='gmc-lang',l='';try{l=localStorage.getItem(K)||'';}catch(_){}if(l!=='ko'&&l!=='en')l=/^ko/i.test(navigator.language||'ko')?'ko':'en';
+function set(v,save){document.body.classList.toggle('lang-en',v==='en');document.documentElement.lang=v;var t=document.getElementById('langBtn');t.textContent=v==='en'?'한국어':'English';t.setAttribute('lang',v==='en'?'ko':'en');if(save)try{localStorage.setItem(K,v);}catch(_){}document.dispatchEvent(new Event('gmc-lang'));}
+document.getElementById('langBtn').onclick=function(){set(document.body.classList.contains('lang-en')?'ko':'en',true);};set(l,false);})();</script>
 <script id="home-btn" src="/home-btn.js" defer></script>
 <script id="gmc-autoupdate">(function(){
 if(!window.fetch)return;
