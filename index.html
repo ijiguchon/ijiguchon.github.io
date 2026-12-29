@@ -3052,7 +3052,7 @@ if('IntersectionObserver' in window){ var o=new IntersectionObserver(function(es
 <script id="home-btn" src="/home-btn.js" defer></script>
 <script id="ny-js">(function(){var a=document.querySelector(".hq-newyear");if(!a)return;var t;try{var o={};new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});t=o.year+"-"+o.month+"-"+o.day}catch(e){t=new Date(Date.now()-288e5).toISOString().slice(0,10)}if(t>"2027-01-16"){a.hidden=true;[].forEach.call(document.querySelectorAll("[data-ny]"),function(e){e.style.display="none"})}})();</script><script id="gmc-autoupdate">(function(){
 if(!window.fetch)return;
-var PV='20261229-124158',V0=null,SW='serviceWorker' in navigator,had=SW&&!!navigator.serviceWorker.controller,going=false;
+var PV='20261229-134625',V0=null,SW='serviceWorker' in navigator,had=SW&&!!navigator.serviceWorker.controller,going=false;
 function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='search')return true;
 var f=document.querySelectorAll('textarea,input:not([type=hidden]):not([type=search]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit])');
 for(var i=0;i<f.length;i++){if(f[i].value&&f[i].value!==f[i].defaultValue)return true;}return false;}
