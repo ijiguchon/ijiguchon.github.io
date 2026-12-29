@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="ko-on">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,7 +8,14 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192-r.png">
 <meta name="description" content="시애틀지구촌교회 송구영신예배. 2026년 12월 31일(목) 밤 11시. 예배 순서, 찬송, 말씀, 기도제목.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<script>/* 먼저 보일 언어: 전에 누른 버튼 → 브라우저 언어(한국어면 한글, 그 밖은 영어) */
+(function(){var l;try{l=localStorage.getItem('wn-lang')}catch(e){}if(l!=='ko'&&l!=='en')l=/^ko/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'ko')?'ko':'en';document.documentElement.lang=l;document.documentElement.className=l+'-on'})();</script>
 <style>
+.ko-on .en,.en-on .ko{display:none!important}.en-on body{word-break:normal}
+.lang{display:inline-flex;margin-top:16px;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:3px}
+.lang button{min-height:44px;min-width:92px;padding:0 18px;border:0;border-radius:999px;background:none;color:var(--ink2);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+@media print{.lang{display:none}}
 :root{color-scheme:light;--cream:#F6F1E7;--ink:#14213d;--ink2:#48505e;--muted:#5F6573;--line:#e3dccd;--gold:#B8924A;--gold2:#826028;--sun:#f2a541;--card:#fff;--tint:#fbf7ef;--bible:#C00000;--font-sans:'Pretendard Variable',Pretendard,-apple-system,'Segoe UI','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font-sans);line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -47,7 +54,7 @@ ol.order,ol.pr,ul.next{list-style:none;margin:0;padding:0}
 .hy:hover{background:#f3ecdc}
 .hy b{font-size:18px;font-weight:800;white-space:nowrap}
 .hy b small{font-size:12px;color:var(--gold2);font-weight:700}
-.hy span{font-size:15px;font-weight:600;line-height:1.35}
+.hy .ht{font-size:15px;font-weight:600;line-height:1.35}
 .hy em{display:block;font-style:normal;font-weight:400;font-size:13px;color:var(--muted)}
 .hy i{font-style:normal;font-size:12px;font-weight:700;color:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:2px 9px}
 .msg{margin-top:10px;background:var(--ink);color:#e8ecf7;border-radius:14px;padding:20px 20px 24px;position:relative;overflow:hidden}
@@ -97,68 +104,78 @@ dialog[open]{display:flex;flex-direction:column}
 <body>
 <div class="wrap">
   <div class="top">
-    <a class="brand" href="https://www.ijiguchon.org/"><img src="/images/logo-mark-96.webp" alt="" width="34" height="34"><span>시애틀지구촌교회<small>송구영신예배</small></span></a>
-    <a class="pill" href="https://www.ijiguchon.org/?tab=worship">예배 안내 ›</a>
+    <a class="brand" href="https://www.ijiguchon.org/"><img src="/images/logo-mark-96.webp" alt="" width="34" height="34"><span><span class="ko">시애틀지구촌교회</span><span class="en" lang="en">GMC of Greater Seattle</span><small><span class="ko">송구영신예배</span><span class="en" lang="en">New Year&#39;s Eve Service</span></small></span></a>
+    <a class="pill" href="https://www.ijiguchon.org/?tab=worship"><span class="ko">예배 안내 ›</span><span class="en" lang="en">Worship ›</span></a>
   </div>
   <main>
     <header class="hero">
       <div class="eyebrow">WATCH NIGHT SERVICE</div>
-      <h1>송구영신예배</h1>
+      <h1><span class="ko">송구영신예배</span><span class="en" lang="en">New Year&#39;s Eve Service</span></h1>
       <div class="rule"></div>
-      <div class="date">2026년 12월 31일 목요일 · 밤 11시</div>
-      <p class="lead">촛불을 밝혀 한 해를 감사로 올려 드리고, 새해 첫 시간을 축복기도로 엽니다. 오늘 처음 오신 분도 환영합니다. 찬송가 책이 없어도 이 화면에서 악보를 함께 보실 수 있습니다.</p>
+      <div class="date"><span class="ko">2026년 12월 31일 목요일 · 밤 11시</span><span class="en" lang="en">Thursday, December 31, 2026 · 11 PM</span></div>
+      <div class="lang" role="group" aria-label="언어 Language"><button type="button" data-lang="ko" lang="ko">한국어</button><button type="button" data-lang="en" lang="en">English</button></div>
+      <p class="lead"><span class="ko">촛불을 밝혀 한 해를 감사로 올려 드리고, 새해 첫 시간을 축복기도로 엽니다. 오늘 처음 오신 분도 환영합니다. 찬송가 책이 없어도 이 화면에서 악보를 함께 보실 수 있습니다.</span><span class="en" lang="en">We light our candles, thank God for the past year, and open the first hour of the new year with prayers of blessing. If this is your first time, you are welcome here. You can follow the hymn scores on this screen; the scores are in Korean.</span></p>
     </header>
 
-    <section class="card"><h2>오늘 밤 순서<span class="tag">찬송을 누르면 악보</span></h2><ol class="order" id="order"></ol></section>
+    <section class="card"><h2><span class="ko">오늘 밤 순서</span><span class="en" lang="en">Tonight&#39;s order</span><span class="tag"><span class="ko">찬송을 누르면 악보</span><span class="en" lang="en">Tap a hymn for its score</span></span></h2><ol class="order" id="order"></ol></section>
 
-    <section class="card"><h2>함께 읽는 말씀<span class="tag">새번역</span></h2>
-      <blockquote>여러 날 동안 해도 별도 보이지 않고, 거센 바람만이 심하게 불었으므로, 우리는 살아 남으리라는 희망을 점점 잃었다.<cite>사도행전 27:20</cite></blockquote>
-      <blockquote>그러므로 여러분, 힘을 내십시오. 나는 하나님께서 나에게 말씀하신 그대로 되리라고 믿습니다.<cite>사도행전 27:25</cite></blockquote>
-      <blockquote>바울은 자기가 얻은 셋집에서 꼭 두 해 동안 지내면서, 자기를 찾아오는 모든 사람을 맞아들였다. 그는 아무런 방해도 받지 않고, 아주 담대하게 하나님 나라를 전하고, 주 예수 그리스도에 관한 일들을 가르쳤다.<cite>사도행전 28:30-31</cite></blockquote>
-      <blockquote>형제자매 여러분, 나는 아직 그것을 붙들었다고 생각하지 않습니다. 내가 하는 일은 오직 한 가지입니다. 뒤에 있는 것은 잊어버리고, 앞에 있는 것을 향하여 몸을 내밀면서, 그리스도 예수 안에서, 하나님께서 위로부터 부르신 그 부르심의 상을 받으려고, 목표점을 바라보고 달려가고 있습니다.<cite>빌립보서 3:13-14</cite></blockquote>
-      <div class="full">
+    <section class="card"><h2><span class="ko">함께 읽는 말씀</span><span class="en" lang="en">Scripture reading</span><span class="tag"><span class="ko">새번역</span><span class="en" lang="en">ESV</span></span></h2>
+      <blockquote class="ko">여러 날 동안 해도 별도 보이지 않고, 거센 바람만이 심하게 불었으므로, 우리는 살아 남으리라는 희망을 점점 잃었다.<cite>사도행전 27:20</cite></blockquote>
+      <blockquote class="en" lang="en">When neither sun nor stars appeared for many days, and no small tempest lay on us, all hope of our being saved was at last abandoned.<cite>Acts 27:20</cite></blockquote>
+      <blockquote class="ko">그러므로 여러분, 힘을 내십시오. 나는 하나님께서 나에게 말씀하신 그대로 되리라고 믿습니다.<cite>사도행전 27:25</cite></blockquote>
+      <blockquote class="en" lang="en">So take heart, men, for I have faith in God that it will be exactly as I have been told.<cite>Acts 27:25</cite></blockquote>
+      <blockquote class="ko">바울은 자기가 얻은 셋집에서 꼭 두 해 동안 지내면서, 자기를 찾아오는 모든 사람을 맞아들였다. 그는 아무런 방해도 받지 않고, 아주 담대하게 하나님 나라를 전하고, 주 예수 그리스도에 관한 일들을 가르쳤다.<cite>사도행전 28:30-31</cite></blockquote>
+      <blockquote class="en" lang="en">He lived there two whole years at his own expense, and welcomed all who came to him, proclaiming the kingdom of God and teaching about the Lord Jesus Christ with all boldness and without hindrance.<cite>Acts 28:30–31</cite></blockquote>
+      <blockquote class="ko">형제자매 여러분, 나는 아직 그것을 붙들었다고 생각하지 않습니다. 내가 하는 일은 오직 한 가지입니다. 뒤에 있는 것은 잊어버리고, 앞에 있는 것을 향하여 몸을 내밀면서, 그리스도 예수 안에서, 하나님께서 위로부터 부르신 그 부르심의 상을 받으려고, 목표점을 바라보고 달려가고 있습니다.<cite>빌립보서 3:13-14</cite></blockquote>
+      <blockquote class="en" lang="en">Brothers, I do not consider that I have made it my own. But one thing I do: forgetting what lies behind and straining forward to what lies ahead, I press on toward the goal for the prize of the upward call of God in Christ Jesus.<cite>Philippians 3:13–14</cite></blockquote>
+      <div class="full en" lang="en"><a href="https://www.esv.org/Acts+27/">All of Acts 27</a><a href="https://www.esv.org/Acts+28/">All of Acts 28</a><a href="https://www.esv.org/Philippians+3/">All of Philippians 3</a></div>
+      <div class="full ko">
         <a href="https://www.bskorea.or.kr/bible/korbibReadpage.php?version=SAENEW&amp;book=act&amp;chap=27&amp;sec=1">행 27장 전체</a>
         <a href="https://www.bskorea.or.kr/bible/korbibReadpage.php?version=SAENEW&amp;book=act&amp;chap=28&amp;sec=1">행 28장 전체</a>
         <a href="https://www.bskorea.or.kr/bible/korbibReadpage.php?version=SAENEW&amp;book=php&amp;chap=3&amp;sec=1">빌 3장 전체</a>
       </div>
-      <p class="src">성경 인용: 대한성서공회 새번역</p>
+      <p class="src"><span class="ko">성경 인용: 대한성서공회 새번역</span><span class="en" lang="en">Scripture quotations are from the ESV® Bible, © 2001 by Crossway.</span></p>
     </section>
 
-    <section class="card"><h2>새해에 이어지는 자리</h2>
+    <section class="card"><h2><span class="ko">새해에 이어지는 자리</span><span class="en" lang="en">Coming up in the new year</span></h2>
       <ul class="next">
-        <li><b>1월 3일(주일)</b><span>주일연합예배 오후 1:30<small>새해 떡국친교 · 목자 가족 신년하례회</small></span></li>
-        <li><b>1월 6일(수)–16일(토)</b><span>신년 세겹줄기도회 오전 5:30<small>주일은 쉽니다</small></span></li>
+        <li><b><span class="ko">1월 3일(주일)</span><span class="en" lang="en">Sun, Jan 3</span></b><span><span class="ko">주일연합예배 오후 1:30</span><span class="en" lang="en">Sunday United Worship 1:30 PM</span><small><span class="ko">새해 떡국친교 · 목자 가족 신년하례회</span><span class="en" lang="en">New Year rice-cake soup (tteokguk) lunch · New Year gathering of house church shepherd families</span></small></span></li>
+        <li><b><span class="ko">1월 6일(수)–16일(토)</span><span class="en" lang="en">Wed, Jan 6 – Sat, Jan 16</span></b><span><span class="ko">신년 세겹줄기도회 오전 5:30</span><span class="en" lang="en">New Year Cord Prayer 5:30 AM</span><small><span class="ko">주일은 쉽니다</span><span class="en" lang="en">No meeting on Sunday</span></small></span></li>
       </ul>
     </section>
   </main>
-  <p class="foot">시애틀지구촌교회<br>12918 35th Ave SE, Everett, WA 98208</p>
+  <p class="foot"><span class="ko">시애틀지구촌교회</span><span class="en" lang="en">GMC of Greater Seattle</span><br>12918 35th Ave SE, Everett, WA 98208</p>
 </div>
-<dialog id="lb" aria-labelledby="lbt"><div class="bar"><span id="lbt"></span><button type="button" id="lbx">닫기</button></div><div class="sheet" id="lbb"></div></dialog>
+<dialog id="lb" aria-labelledby="lbt"><div class="bar"><span id="lbt"></span><button type="button" id="lbx"><span class="ko">닫기</span><span class="en" lang="en">Close</span></button></div><div class="sheet" id="lbb"></div></dialog>
 <script>
 {
 /* 순서·찬송을 고치려면 아래 두 목록만 고치면 됩니다. at: 시애틀 시각 */
 const HYMNS = {"28": {"title": "복의 근원 강림하사", "src": "28.jpg"}, "551": {"title": "오늘까지 복과 은혜", "src": "551.jpg"}, "301": {"title": "지금까지 지내온 것", "src": "301.jpg"}};
+const L = (k,e) => document.documentElement.lang === 'en' ? e : k;
+const T = (k,e) => e ? `<span class="ko">${k}</span><span class="en" lang="en">${e}</span>` : k;
+/* 찬송 영어 제목: 28·551은 악보에 적힌 원제, 301은 뜻풀이 */
+const HEN = {28:'Come, Thou Fount of Every Blessing', 301:'The Lord Has Brought Us This Far', 551:'At Thy Feet, Our God and Father'};
 const ORDER = [
- {at:'2026-12-31T22:00', min:60, name:'선물교환', d:'예배 전에 함께 나누는 시간'},
- {part:'1부 · 예배', at:'2026-12-31T23:00', min:4, name:'경배와 찬양', d:'지난 한 해의 은혜를 노래합니다', hymns:[[28,'1–3절']]},
- {at:'2026-12-31T23:04', min:2, name:'촛불 점화', d:'전기 초를 들고, 다 함께', line:'이 작은 빛은 세상의 빛으로 오신 예수님을 뜻합니다. <span class="bible">“나는 세상의 빛이다. 나를 따르는 사람은 어둠 속에 다니지 아니하고, 생명의 빛을 얻을 것이다.” (요 8:12)</span> 신호에 맞춰 모두 동시에 켭니다.'},
- {at:'2026-12-31T23:06', min:5, name:'회개 기도', d:'각자 조용히 하나님 앞에서 한 해를 돌아봅니다', pr:['가정에서 서로 사랑하고 용서하지 못한 것','일터에서 맡은 책임과 섬김을 다하지 못한 것','교회에서 예배와 기도, 전도에 성실하지 못한 것']},
- {at:'2026-12-31T23:11', min:2, name:'목회기도'},
- {at:'2026-12-31T23:13', min:4, name:'성경 봉독', d:'아래 「함께 읽는 말씀」을 한목소리로'},
- {at:'2026-12-31T23:17', min:20, name:'말씀', msg:1},
- {at:'2026-12-31T23:37', min:11, name:'감사 나눔', d:'앞에 있는 마이크 앞으로 나와 한 사람씩', line:'올 한 해 감사한 일을 세 가지 정도 짧게 나눕니다. 작은 일도 좋습니다. 처음 오신 분은 듣기만 하셔도 괜찮습니다.'},
- {at:'2026-12-31T23:48', min:5, name:'결단과 찬송', line:'지난 주일에 적은 한 줄을 꺼내 하나님께 올려 드립니다. “예수님은 살아 계십니다. 그래서 저는 새해에 ○○ 앞에 서겠습니다.” 종이가 없으면 지금 적으셔도 좋습니다.', hymns:[[301,'1–3절']]},
- {at:'2026-12-31T23:53', min:2, name:'축도', d:'이모세 목사 · 예배를 마칩니다'},
- {part:'2부 · 새해맞이와 축복기도', at:'2026-12-31T23:55', min:5, name:'새해 카운트다운', d:'다 함께 일어서서 영상을 보며, 마지막 10초를 한목소리로 셉니다', count:1},
- {at:'2027-01-01T00:00', min:2, name:'새해 첫 찬양', d:'새해의 첫 소리를 하나님께 올려 드립니다', hymns:[[551,'1절']]},
- {at:'2027-01-01T00:02', min:5, name:'새해 축하 인사', d:'“Happy New Year! 새해 하늘 복 많이 받으세요.” 자리를 옮겨 다니며 서로 축하합니다'},
- {at:'2027-01-01T00:07', min:60, open:1, name:'가정별 축복기도', d:'김성수 목사, 이모세 목사', line:'원하시는 가정은 강단 앞으로 나와 기도를 받으시면 됩니다. 혼자 오신 분도 환영합니다. 기도를 받으신 뒤에는 자유롭게 댁으로 돌아가시면 됩니다.'}
+ {at:'2026-12-31T22:00', min:60, name:'선물교환', en:['Gift exchange', 'A time together before the service'], d:'예배 전에 함께 나누는 시간'},
+ {part:'1부 · 예배', partEn:'Part 1 · Worship', at:'2026-12-31T23:00', min:4, name:'경배와 찬양', en:['Praise and worship', 'We sing of God’s grace over the past year'], d:'지난 한 해의 은혜를 노래합니다', hymns:[[28,'1–3절','vv. 1–3']]},
+ {at:'2026-12-31T23:04', min:2, name:'촛불 점화', en:['Candle lighting', 'Everyone holds an electric candle', 'This small light stands for Jesus, who came as the light of the world. <span class="bible">“I am the light of the world. Whoever follows me will not walk in darkness, but will have the light of life.” (John 8:12)</span> At the signal, we all turn on our candles together.'], d:'전기 초를 들고, 다 함께', line:'이 작은 빛은 세상의 빛으로 오신 예수님을 뜻합니다. <span class="bible">“나는 세상의 빛이다. 나를 따르는 사람은 어둠 속에 다니지 아니하고, 생명의 빛을 얻을 것이다.” (요 8:12)</span> 신호에 맞춰 모두 동시에 켭니다.'},
+ {at:'2026-12-31T23:06', min:5, name:'회개 기도', en:['Prayer of repentance', 'Each of us quietly looks back on the year before God'], d:'각자 조용히 하나님 앞에서 한 해를 돌아봅니다', pr:['가정에서 서로 사랑하고 용서하지 못한 것','일터에서 맡은 책임과 섬김을 다하지 못한 것','교회에서 예배와 기도, 전도에 성실하지 못한 것'], prEn:['Where we did not love and forgive one another at home','Where we did not carry out our responsibilities and serve at work','Where we were not faithful in worship, prayer, and sharing the gospel at church']},
+ {at:'2026-12-31T23:11', min:2, name:'목회기도', en:['Pastoral prayer']},
+ {at:'2026-12-31T23:13', min:4, name:'성경 봉독', en:['Scripture reading', 'We read aloud together from “Scripture reading” below'], d:'아래 「함께 읽는 말씀」을 한목소리로'},
+ {at:'2026-12-31T23:17', min:20, name:'말씀', en:['Sermon'], msg:1},
+ {at:'2026-12-31T23:37', min:11, name:'감사 나눔', en:['Sharing our thanks', 'One at a time, at the microphone in front', 'Briefly share about three things you are thankful for this year. Small things count too. If you are new, you are welcome just to listen.'], d:'앞에 있는 마이크 앞으로 나와 한 사람씩', line:'올 한 해 감사한 일을 세 가지 정도 짧게 나눕니다. 작은 일도 좋습니다. 처음 오신 분은 듣기만 하셔도 괜찮습니다.'},
+ {at:'2026-12-31T23:48', min:5, name:'결단과 찬송', en:['Commitment and hymn', null, 'Take out the line you wrote last Sunday and offer it to God. “Jesus is alive. So in the new year, I will stand before ____.” If you do not have your paper, you can write it now.'], line:'지난 주일에 적은 한 줄을 꺼내 하나님께 올려 드립니다. “예수님은 살아 계십니다. 그래서 저는 새해에 ○○ 앞에 서겠습니다.” 종이가 없으면 지금 적으셔도 좋습니다.', hymns:[[301,'1–3절','vv. 1–3']]},
+ {at:'2026-12-31T23:53', min:2, name:'축도', en:['Benediction', 'Pastor Moses Yi · the service ends'], d:'이모세 목사 · 예배를 마칩니다'},
+ {part:'2부 · 새해맞이와 축복기도', partEn:'Part 2 · Welcoming the new year and prayers of blessing', at:'2026-12-31T23:55', min:5, name:'새해 카운트다운', en:['New Year countdown', 'We stand, watch the video, and count the last 10 seconds out loud together'], d:'다 함께 일어서서 영상을 보며, 마지막 10초를 한목소리로 셉니다', count:1},
+ {at:'2027-01-01T00:00', min:2, name:'새해 첫 찬양', en:['First song of the new year', 'We offer the first sound of the year to God'], d:'새해의 첫 소리를 하나님께 올려 드립니다', hymns:[[551,'1절','v. 1']]},
+ {at:'2027-01-01T00:02', min:5, name:'새해 축하 인사', en:['New Year greetings', '“Happy New Year!” Move around and greet one another'], d:'“Happy New Year! 새해 하늘 복 많이 받으세요.” 자리를 옮겨 다니며 서로 축하합니다'},
+ {at:'2027-01-01T00:07', min:60, open:1, name:'가정별 축복기도', en:['Prayer of blessing for each family', 'Pastor Sung Soo Kim and Pastor Moses Yi', 'Families who would like prayer may come to the front. If you came alone, you are welcome too. After you receive prayer, feel free to head home.'], d:'김성수 목사, 이모세 목사', line:'원하시는 가정은 강단 앞으로 나와 기도를 받으시면 됩니다. 혼자 오신 분도 환영합니다. 기도를 받으신 뒤에는 자유롭게 댁으로 돌아가시면 됩니다.'}
 ];
 const ms = s => Date.parse(s + ':00-08:00');
 const clock = s => { const [h,m] = s.slice(11).split(':'); return (h==='00'?12:h>12?h-12:+h) + ':' + m; };
-const row = o => `${o.part?`<li class="part">${o.part}</li>`:''}<li class="row"><span class="t">${clock(o.at)}</span><div><h3>${o.name}</h3>${o.d?`<p class="d">${o.d}</p>`:''}${o.count?'<p class="count" id="count" hidden></p><a class="big" href="https://youtu.be/Y-DBs4VfJzg" target="_blank" rel="noopener">카운트다운 영상 열기</a><button type="button" class="big sub" id="big">예배실 화면 켜기</button><p class="d">「예배실 화면 켜기」는 앞쪽 큰 화면용입니다. 켜 두면 밤 11시 56분 47초에 영상이 저절로 시작됩니다.</p>':''}</div><span class="m"><b>지금</b>${o.open?'':o.min+'분'}</span>
-${o.msg?`<div class="wide msg"><p class="ref">사도행전 27:1–28:31 · 빌립보서 3:13-14</p><strong>To Be Continued...</strong><p>폭풍 속에서도 복음은 멈추지 않는다. 이제 우리 차례다.</p><p class="who">김성수 목사</p></div>`:''}
-${o.line||o.pr||o.hymns?`<div class="more">${o.line?`<div class="line">${o.line}</div>`:''}${o.pr?`<ol class="pr">${o.pr.map(p=>`<li><span>${p}</span></li>`).join('')}</ol>`:''}${(o.hymns||[]).map(([n,v])=>`<button type="button" class="hy" data-n="${n}"><b>${n}<small>장</small></b><span>${HYMNS[n].title}<em>${v}</em></span><i>악보</i></button>`).join('')}</div>`:''}</li>`;
+const row = o => `${o.part?`<li class="part">${T(o.part,o.partEn)}</li>`:''}<li class="row"><span class="t">${clock(o.at)}</span><div><h3>${T(o.name,o.en[0])}</h3>${o.d?`<p class="d">${T(o.d,o.en[1])}</p>`:''}${o.count?'<p class="count" id="count" hidden></p><a class="big" href="https://youtu.be/Y-DBs4VfJzg" target="_blank" rel="noopener"><span class="ko">카운트다운 영상 열기</span><span class="en" lang="en">Open countdown video</span></a><button type="button" class="big sub" id="big"><span class="ko">예배실 화면 켜기</span><span class="en" lang="en">Start sanctuary screen</span></button><p class="d"><span class="ko">「예배실 화면 켜기」는 앞쪽 큰 화면용입니다. 켜 두면 밤 11시 56분 47초에 영상이 저절로 시작됩니다.</span><span class="en" lang="en">“Start sanctuary screen” is for the large screen in front. Leave it on and the video starts by itself at 11:56:47 PM.</span></p>':''}</div><span class="m"><b>${T('지금','Now')}</b>${o.open?'':T(o.min+'분',o.min+' min')}</span>
+${o.msg?`<div class="wide msg"><p class="ref"><span class="ko">사도행전 27:1–28:31 · 빌립보서 3:13-14</span><span class="en" lang="en">Acts 27:1–28:31 · Philippians 3:13–14</span></p><strong>To Be Continued...</strong><p><span class="ko">폭풍 속에서도 복음은 멈추지 않는다. 이제 우리 차례다.</span><span class="en" lang="en">Even in the storm, the gospel does not stop. Now it is our turn.</span></p><p class="who"><span class="ko">김성수 목사</span><span class="en" lang="en">Pastor Sung Soo Kim</span></p></div>`:''}
+${o.line||o.pr||o.hymns?`<div class="more">${o.line?`<div class="line">${T(o.line,o.en[2])}</div>`:''}${o.pr?`<ol class="pr">${o.pr.map((p,i)=>`<li><div>${T(p,o.prEn[i])}</div></li>`).join('')}</ol>`:''}${(o.hymns||[]).map(([n,v,ve])=>`<button type="button" class="hy" data-n="${n}"><b>${T(n+"<small>장</small>","<small>No. </small>"+n)}</b><div class="ht">${T(HYMNS[n].title,HEN[n])}<em>${T(v,HYMNS[n].title+" · "+ve)}</em></div><i>${T("악보","Score")}</i></button>`).join('')}</div>`:''}</li>`;
 document.getElementById('order').innerHTML = ORDER.map(row).join('');
 
 const rows = [...document.querySelectorAll('.row')], count = document.getElementById('count');
@@ -166,11 +183,11 @@ const tick = () => {
   const now = Date.now(), left = ms('2027-01-01T00:00') - now;
   ORDER.forEach((o,i) => { const on = now >= ms(o.at) && now < ms(o.at) + o.min*6e4; rows[i].classList.toggle('now', on); on ? rows[i].setAttribute('aria-current','time') : rows[i].removeAttribute('aria-current'); });
   count.hidden = !(left > 0 && left <= 36e5);
-  const s = Math.ceil(left/1000); count.textContent = `새해까지 ${Math.floor(s/60)}분 ${String(s%60).padStart(2,'0')}초`;
+  const s = Math.ceil(left/1000); const mm = Math.floor(s/60), ss = String(s%60).padStart(2,'0'); count.textContent = L(`새해까지 ${mm}분 ${ss}초`, `${mm} min ${ss} sec to the new year`);
   const cd = document.querySelector('.cd'); if (!cd) return;
   const two = n => String(n).padStart(2,'0'), d = Math.floor(s/86400), h = Math.floor(s/3600)%24, m = Math.floor(s/60)%60;
   cd.className = 'cd' + (s <= 0 ? ' new' : s <= 10 ? ' last' : '');
-  cd.firstChild.textContent = s <= 0 ? '새해 하늘 복 많이 받으세요' : s <= 10 ? '' : '2027년 새해까지' + (d ? ` ${d}일` : '');
+  cd.firstChild.textContent = s <= 0 ? L('새해 하늘 복 많이 받으세요','God bless you in the new year') : s <= 10 ? '' : L('2027년 새해까지' + (d ? ` ${d}일` : ''), 'Until 2027' + (d ? ` · ${d} day${d>1?'s':''}` : ''));
   cd.lastChild.textContent = s <= 0 ? 'Happy New Year!' : s <= 10 ? s : (d || h ? h + ':' + two(m) : m) + ':' + two(s%60);
 };
 /* 예배실 화면: 영상(193초)의 0이 자정과 맞도록 11:56:47에 저절로 재생. 영상이 안 나오면 숫자 화면이 그대로 남는다 */
@@ -182,7 +199,7 @@ const video = () => {
   const pos = LEN - (ms('2027-01-01T00:00') - Date.now())/1000, live = pos >= 0 && pos < LEN, t = document.getElementById('try');
   if (live && trial) { trial = false; asked = 0; }
   t.hidden = pos > -60;
-  document.getElementById('tryb').textContent = trial ? '시험 끝내기' : '영상 미리 시험하기';
+  document.getElementById('tryb').textContent = trial ? L('시험 끝내기','End test') : L('영상 미리 시험하기','Test the video');
   v.classList.toggle('on', playing);
   if (!ready || failed || !live) return;
   if (!playing) { if (Date.now() - asked > 5000) { asked = Date.now(); yt.unMute(); yt.setVolume(100); yt.seekTo(pos, true); yt.playVideo(); } }
@@ -193,40 +210,46 @@ const makePlayer = () => {
   yt = new YT.Player('ytp', {videoId:'Y-DBs4VfJzg', playerVars:{controls:0, rel:0, playsinline:1, fs:0, disablekb:1}, events:{
     onReady: () => { ready = true; },
     onStateChange: e => { if (e.data === 1) { playing = true; if (trial) note(''); } else if (e.data === 0) { playing = false; trial = false; } else if (e.data === 2 || e.data === 5) playing = false; },
-    onError: () => { failed = true; playing = false; trial = false; note('이 영상은 여기서 열리지 않습니다. 「카운트다운 영상 열기」로 직접 틀어 주세요.'); }
+    onError: () => { failed = true; playing = false; trial = false; note(L('이 영상은 여기서 열리지 않습니다. 「카운트다운 영상 열기」로 직접 틀어 주세요.','This video cannot play here. Please start it with “Open countdown video”.')); }
   }});
 };
 const loadVideo = () => {
   if (window.YT && YT.Player) return makePlayer();
   window.onYouTubeIframeAPIReady = makePlayer;
   const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api';
-  s.onerror = () => { failed = true; s.remove(); note('유튜브에 연결되지 않았습니다. 인터넷을 확인한 뒤 화면을 닫았다가 다시 켜 주세요.'); };
+  s.onerror = () => { failed = true; s.remove(); note(L('유튜브에 연결되지 않았습니다. 인터넷을 확인한 뒤 화면을 닫았다가 다시 켜 주세요.','Could not reach YouTube. Check the internet, then close this screen and start it again.')); };
   document.head.append(s);
 };
 const stay = () => { if (navigator.wakeLock && document.getElementById('vid') && !document.hidden) navigator.wakeLock.request('screen').then(w => { wake = w; }).catch(() => {}); };
 document.addEventListener('visibilitychange', stay);
+const langs = [...document.querySelectorAll('[data-lang]')];
+const setLang = l => { const r = document.documentElement; r.lang = l; r.className = l + '-on';
+  langs.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  document.title = L('12월 31일 송구영신예배 · 시애틀지구촌교회', 'New Year’s Eve Service, Dec 31 · GMC of Greater Seattle'); tick(); };
+langs.forEach(b => b.addEventListener('click', () => { setLang(b.dataset.lang); try { localStorage.setItem('wn-lang', b.dataset.lang); } catch (e) {} }));
+setLang(document.documentElement.lang);
 tick(); setInterval(() => { tick(); video(); }, 200);
 
 const lb = document.getElementById('lb'), body = document.getElementById('lbb');
 document.getElementById('order').addEventListener('click', e => {
   const b = e.target.closest('.hy'); if (!b) return;
   const n = b.dataset.n, h = HYMNS[n];
-  document.getElementById('lbt').textContent = `${n}장 ${h.title}`;
-  body.innerHTML = '<p>악보를 불러오는 중입니다…</p>'; lb.showModal(); body.scrollTop = 0;
-  const img = new Image(); img.alt = `새찬송가 ${n}장 ${h.title} 악보`;
+  document.getElementById('lbt').textContent = L(`${n}장 ${h.title}`, `Hymn ${n} · ${HEN[n]}`);
+  body.innerHTML = L('<p>악보를 불러오는 중입니다…</p>','<p>Loading the score…</p>'); lb.showModal(); body.scrollTop = 0;
+  const img = new Image(); img.alt = L(`새찬송가 ${n}장 ${h.title} 악보`, `Score of hymn ${n}, in Korean`);
   img.onload = () => body.replaceChildren(img);
-  img.onerror = () => { body.innerHTML = '<p>악보가 열리지 않습니다. 새찬송가 책이나 앱에서 함께 보아 주세요.</p>'; };
+  img.onerror = () => { body.innerHTML = L('<p>악보가 열리지 않습니다. 새찬송가 책이나 앱에서 함께 보아 주세요.</p>','<p>The score did not open. Please follow along in a hymnal.</p>'); };
   img.src = h.src;
 });
 document.getElementById('big').addEventListener('click', () => {
-  document.getElementById('lbt').textContent = '새해 카운트다운';
-  body.innerHTML = '<div class="stage"><div class="cd"><small></small><strong></strong></div><div class="vid" id="vid"><div id="ytp"></div></div><div class="try" id="try"><button type="button" id="tryb">영상 미리 시험하기</button><p id="tryp" role="status">이 화면을 켜 두면 밤 11시 56분 47초에 영상이 저절로 시작됩니다.</p></div></div>';
+  document.getElementById('lbt').textContent = L('새해 카운트다운','New Year countdown');
+  body.innerHTML = '<div class="stage"><div class="cd"><small></small><strong></strong></div><div class="vid" id="vid"><div id="ytp"></div></div><div class="try" id="try"><button type="button" id="tryb"></button><p id="tryp" role="status">' + L('이 화면을 켜 두면 밤 11시 56분 47초에 영상이 저절로 시작됩니다.','Leave this screen on and the video starts by itself at 11:56:47 PM.') + '</p></div></div>';
   yt = null; ready = playing = trial = failed = false; asked = sought = 0; tick(); video(); lb.showModal(); loadVideo(); stay();
   document.getElementById('tryb').onclick = () => {
     if (failed) return;
-    if (!ready) return note('영상을 준비하고 있습니다. 잠시 뒤 다시 눌러 주세요.');
-    if (trial) { trial = false; yt.pauseVideo(); yt.seekTo(0, true); note('시험을 마쳤습니다. 이 화면을 켜 두면 11시 56분 47초에 저절로 시작됩니다.'); }
-    else { trial = true; note('영상을 여는 중입니다…'); yt.unMute(); yt.setVolume(100); yt.seekTo(0, true); yt.playVideo(); }
+    if (!ready) return note(L('영상을 준비하고 있습니다. 잠시 뒤 다시 눌러 주세요.','The video is getting ready. Please try again in a moment.'));
+    if (trial) { trial = false; yt.pauseVideo(); yt.seekTo(0, true); note(L('시험을 마쳤습니다. 이 화면을 켜 두면 11시 56분 47초에 저절로 시작됩니다.','Test finished. Leave this screen on and the video starts by itself at 11:56:47 PM.')); }
+    else { trial = true; note(L('영상을 여는 중입니다…','Opening the video…')); yt.unMute(); yt.setVolume(100); yt.seekTo(0, true); yt.playVideo(); }
   };
   if (lb.requestFullscreen) lb.requestFullscreen().catch(() => {});
 });
