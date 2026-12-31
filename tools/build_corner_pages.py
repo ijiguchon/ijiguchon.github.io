@@ -5,8 +5,9 @@
   corner/<YYYY-MM-DD>/index.html   — 제목·본문·그림 칼럼 링크, 페이스북·카톡용 og 태그
   images/corner/<YYYY-MM-DD>.jpg   — 1200×630 공유 이미지 (그림 칼럼 PDF 첫 장 또는 첫 사진)
 를 만든다. 이미 있는 날짜는 건너뛴다(--force 로 다시 만듦).
+다만 최근 글(게재일이 21일 이내이거나 앞날)은 매번 다시 읽어, 글을 고쳤으면 페이지도 고친다 (2026-12-31).
 """
-import io, json, os, re, sys, urllib.request, urllib.parse, html
+import datetime, io, json, os, re, sys, urllib.request, urllib.parse, html
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -14,6 +15,7 @@ KEY = 'AIzaSyBL3EXN_i8b9RkcXPa4x_FD2M3sKTQpVgY'
 FOLDER = '1gc6QSSoAxbvy_F7rHn1PmENkobJaxXOL'
 SITE = 'https://www.ijiguchon.org'
 FORCE = '--force' in sys.argv
+RECENT = (datetime.date.today() - datetime.timedelta(days=21)).isoformat()
 
 def get(url, binary=False):
     with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'gmc-corner-pages/1.0'}), timeout=60) as r:
@@ -22,7 +24,7 @@ def get(url, binary=False):
 def drive_list():
     q = f"'{FOLDER}' in parents and trashed=false"
     url = ('https://www.googleapis.com/drive/v3/files?q=' + urllib.parse.quote(q) + '&key=' + KEY
-           + '&fields=' + urllib.parse.quote('files(id,name,mimeType)') + '&pageSize=300')
+           + '&fields=' + urllib.parse.quote('files(id,name,mimeType,createdTime,modifiedTime)') + '&pageSize=300')
     return json.loads(get(url)).get('files', [])
 
 def parse_name(name):
@@ -169,7 +171,8 @@ wireSns(document.querySelector('.sns'), location.origin+location.pathname, docum
 '''
 
 def main():
-    files = drive_list()
+    # 같은 날짜 글이 둘 이상이면 가장 나중에 넣거나 고친 것이 이긴다 (corner/index.html 과 같은 규칙)
+    files = sorted(drive_list(), key=lambda f: max(f.get('createdTime', ''), f.get('modifiedTime', '')))
     bydate = {}
     for f in files:
         if f['mimeType'] == 'application/vnd.google-apps.folder': continue
@@ -180,7 +183,7 @@ def main():
         n, mt = f['name'], f['mimeType']
         if re.search(r'(슬라이드|slides?|ppt)', n, re.I): continue
         if mt == 'application/vnd.google-apps.document' or re.search(r'\.(txt|md|docx)$', n, re.I) or mt in ('text/plain', 'text/markdown'):
-            d['text'] = f; d['title'] = d['title'] or title
+            d['text'] = f; d['title'] = title   # 제목은 글 파일의 것을 쓴다
         elif mt == 'application/pdf' or n.lower().endswith('.pdf'):
             d['pdf'] = d['pdf'] or f['id']; d['title'] = d['title'] or title
         elif mt.startswith('image/'):
@@ -190,11 +193,13 @@ def main():
         d = bydate[iso]
         if not d['title']: continue
         out = os.path.join(ROOT, 'corner', iso, 'index.html')
-        if os.path.exists(out) and not FORCE: continue
+        exists = os.path.exists(out)
+        if exists and not FORCE and iso < RECENT: continue
         paras = []
         if d['text']:
             try: paras = paras_of(doc_text(d['text']))
             except Exception as e: print('text fail', iso, e)
+        if exists and not paras: continue   # 본문을 못 읽었으면 있던 페이지를 그대로 둔다
         if paras and (d['title'] in paras[0] or re.match(r'^\s*\d{6}', paras[0])): paras = paras[1:]   # 첫 줄이 제목이면 뺀다
         d['imgs'].sort(key=lambda f: f['name'])
         img = og_image(iso, d['pdf'], d['imgs'][0]['id'] if d['imgs'] else None)
@@ -207,8 +212,10 @@ def main():
         body = ''.join(f'<p>{html.escape(p)}</p>' for p in paras) or '<p>본문은 성수생각 페이지에서 읽으실 수 있습니다.</p>'
         pdfbtn = f'<a class="btn g" href="https://drive.google.com/file/d/{d["pdf"]}/view" target="_blank" rel="noopener">그림으로 읽는 칼럼 →</a>' if d['pdf'] else ''
         os.makedirs(os.path.dirname(out), exist_ok=True)
+        page = (PAGE.format(title=html.escape(d['title']), desc=html.escape(desc), site=SITE, iso=iso, img=img, date=fmt(iso), figure=figure, body=body, pdfbtn=pdfbtn))
+        if exists and open(out, encoding='utf-8').read() == page: continue
         with open(out, 'w', encoding='utf-8') as fh:
-            fh.write(PAGE.format(title=html.escape(d['title']), desc=html.escape(desc), site=SITE, iso=iso, img=img, date=fmt(iso), figure=figure, body=body, pdfbtn=pdfbtn))
+            fh.write(page)
         made.append(iso)
     # sitemap
     sm = os.path.join(ROOT, 'sitemap.xml')

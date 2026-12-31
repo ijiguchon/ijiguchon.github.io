@@ -1437,8 +1437,11 @@ var CB_TEXT = [{"date": "2026-09-05", "title": "성경적 가정교회는 과연
 /* gmcDocx */
   function isDocx(f){ return /\.docx$/i.test(String((f&&f.name)||'')) || String((f&&f.mimeType)||'')==='application/vnd.openxmlformats-officedocument.wordprocessingml.document'; }
   var zipP=null;
+  /* 압축 풀기 도구는 우리 사이트에서 먼저 받는다. 바깥 주소(cdnjs)가 막힌 컴퓨터에서 Word 칼럼 본문이 안 뜨던 문제 (2026-12-31) */
+  function addZip(src){ return new Promise(function(ok,no){ var s=document.createElement('script'); s.src=src; s.onload=function(){ window.JSZip?ok(window.JSZip):no(new Error('JSZip')); }; s.onerror=no; document.head.appendChild(s); }); }
   function loadZip(){ if(window.JSZip) return Promise.resolve(window.JSZip); if(zipP) return zipP;
-    zipP=new Promise(function(ok,no){ var s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'; s.onload=function(){ ok(window.JSZip); }; s.onerror=no; document.head.appendChild(s); }); return zipP; }
+    zipP=addZip('/corner/lib/jszip-3.10.1.min.js').catch(function(){ return addZip('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'); });
+    zipP.catch(function(){ zipP=null; }); return zipP; }
   function docxLines(buf){
     var W='http://schemas.openxmlformats.org/wordprocessingml/2006/main', R='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
     return loadZip().then(function(JSZip){ return JSZip.loadAsync(buf); }).then(function(z){
@@ -1635,13 +1638,15 @@ var CB_TEXT = [{"date": "2026-09-05", "title": "성경적 가정교회는 과연
     var files=null;
     try{
       var fid=(COLUMN_FOLDER.match(/folders\/([-\w]+)/)||[])[1];
-      var r=await fetch('https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent("'"+fid+"' in parents and trashed=false")+'&key='+GDRIVE_API_KEY+'&fields='+encodeURIComponent('files(id,name,mimeType)')+'&includeItemsFromAllDrives=true&supportsAllDrives=true&pageSize=300');
+      var r=await fetch('https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent("'"+fid+"' in parents and trashed=false")+'&key='+GDRIVE_API_KEY+'&fields='+encodeURIComponent('files(id,name,mimeType,createdTime,modifiedTime)')+'&includeItemsFromAllDrives=true&supportsAllDrives=true&pageSize=300');
       if(r.ok){ var j=await r.json(); files=j.files||[]; }
     }catch(e){}
     /* Google 문서 · .txt · .md (파일명 MMDDYY_제목) → 본문 텍스트 → 글로 표시 (gmcDocText) */
     var extra=[];
     try{
-      var tx=(files||[]).filter(isDocText);
+      /* 같은 날짜 글이 둘 이상이면(Word·Google 문서) 가장 나중에 넣거나 고친 것이 뒤에 와서 이긴다 */
+      var stamp=function(f){ return [f.createdTime||'',f.modifiedTime||''].sort()[1]; };
+      var tx=(files||[]).filter(isDocText).sort(function(a,b){ var x=stamp(a), y=stamp(b); return x<y?-1:(x>y?1:0); });
       var got2=await Promise.all(tx.map(function(f){
         return (isDocx(f)?docxText(f):fetch(docTextUrl(f)).then(function(rr){ return rr.ok?rr.text():null; }))
           .then(function(t){ var d=t==null?null:parseDocText(f,t); if(d) d.gdoc=(f.mimeType==='application/vnd.google-apps.document'); return d; }).catch(function(){ return null; });
