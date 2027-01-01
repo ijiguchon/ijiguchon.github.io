@@ -113,14 +113,28 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--colo
 .nav .btn{min-height:60px;font-size:19px}
 .nav .btn:disabled{opacity:.4;cursor:default}
 
-#song .scroll{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
-#song .in{max-width:900px;margin:0 auto;padding:16px 16px 40px}
-.frame{position:relative;width:100%;overflow:hidden;border-radius:10px;background:#1b1f1e}
-.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.video{aspect-ratio:16/9}
-.links{display:grid;gap:12px;margin:12px 0 20px}
-#song .note{margin:8px 0 0}
-@media(min-width:620px){.links{grid-template-columns:1fr 1fr}}
+/* 찬송 전체 화면: 세로 화면은 악보를 이어서, 가로 화면과 TV는 한 장씩 꽉 차게 */
+#song{background:#0d1210;color:#fff}
+#song .bar{background:#0d1210;border-color:#2b3330}
+#song .bar strong{color:#fff}
+#s-body{flex:1;min-height:0;position:relative;overflow:auto;-webkit-overflow-scrolling:touch;scroll-padding:0}
+#s-body:focus{outline:none}
+.slide{display:block;width:100%;aspect-ratio:2.3;object-fit:cover;object-position:top;background:#1b2321;cursor:pointer}
+.slide+.slide{margin-top:4px}
+.end{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:24px 16px;text-align:center}
+.end p{margin:0;font-size:15px;color:#d5dbd8}
+.end .btn{width:100%;max-width:340px}
+.player{flex:none;align-self:center;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+.player iframe{display:block;border:0;background:#000;height:min(56vw,26vh);height:min(56vw,26dvh);aspect-ratio:16/9;min-height:150px}
+@media(orientation:landscape){
+  #song .bar{padding-top:4px;padding-bottom:4px}
+  #s-body{scroll-snap-type:y mandatory}
+  .slide{height:100%;width:auto;max-width:100%;aspect-ratio:1280/869;margin:0 auto;object-fit:contain;background:none;scroll-snap-align:start}
+  .slide+.slide{margin-top:0}
+  .end{min-height:100%;scroll-snap-align:start}
+  .player{position:absolute;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));padding:0}
+  .player iframe{width:clamp(220px,23vw,420px);height:auto;min-height:0}
+}
 @media(prefers-reduced-motion:no-preference){.progress i{transition:width .2s}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -230,7 +244,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--colo
 </div>
 <div class="layer" id="song" role="dialog" aria-modal="true" aria-labelledby="s-title" hidden>
   <div class="bar"><strong id="s-title"></strong><button type="button" class="btn close" data-close><span class="ko">닫기</span><span class="en">Close</span></button></div>
-  <div class="scroll"><div class="in" id="s-body"></div></div>
+  <div id="s-body" tabindex="-1"></div>
+  <div class="player" id="s-player"></div>
 </div>
 
 <div class="paper sheet1">
@@ -271,11 +286,13 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--colo
 <script>
 (function(){
 "use strict";
-/* 찬송: yt = 유튜브 영상, score = 교회 드라이브의 악보, ratio = 악보의 세로/가로 */
+/* 찬송: yt = 유튜브 영상, score = 교회 드라이브의 한 장 악보 */
 var HYMNS={
-  "553":{ko:"새찬송가 553장 「새해 아침 환히 밝았네」",en:"Hymn 553 새해 아침 환히 밝았네",yt:"KAUZlqO2Hps",score:"1RniALSgWBikNd67cJdoC2WyDXT6-Noey",ratio:1.5},
-  "555":{ko:"새찬송가 555장 「우리 주님 모신 가정」",en:"Hymn 555 우리 주님 모신 가정",yt:"sYMs98E9-U4",score:"1JsxSWQnru_goe046hMhAfwPbQfrqiJ4-",ratio:.86}
+  "553":{ko:"553장 「새해 아침 환히 밝았네」",en:"Hymn 553 새해 아침 환히 밝았네",yt:"KAUZlqO2Hps",score:"1RniALSgWBikNd67cJdoC2WyDXT6-Noey"},
+  "555":{ko:"555장 「우리 주님 모신 가정」",en:"Hymn 555 우리 주님 모신 가정",yt:"sYMs98E9-U4",score:"1JsxSWQnru_goe046hMhAfwPbQfrqiJ4-"}
 };
+/* 절별 악보 슬라이드 (교회 드라이브 새찬송가_PPT) */
+var SLIDES={"553": ["/family/hymn/553-1.jpg", "/family/hymn/553-2.jpg", "/family/hymn/553-3.jpg", "/family/hymn/553-4.jpg", "/family/hymn/553-5.jpg", "/family/hymn/553-6.jpg", "/family/hymn/553-7.jpg", "/family/hymn/553-8.jpg"], "555": ["/family/hymn/555-1.jpg", "/family/hymn/555-2.jpg", "/family/hymn/555-3.jpg", "/family/hymn/555-4.jpg", "/family/hymn/555-5.jpg", "/family/hymn/555-6.jpg"]};
 var root=document.documentElement,$=function(i){return document.getElementById(i)},all=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 function two(ko,en){return '<span class="ko">'+ko+'</span><span class="en">'+en+'</span>'}
 
@@ -316,18 +333,29 @@ window.addEventListener("popstate",function(e){var d=e.state&&e.state.d||0;while
 all("[data-close]").forEach(function(b){b.addEventListener("click",close)});
 try{if(history.state&&history.state.d)history.replaceState(null,"")}catch(e){}
 
-/* 찬송: 한 번 누르면 영상과 악보가 함께 열린다 */
+/* 찬송: 한 번 누르면 악보가 전체 화면으로 뜨고 찬송 영상이 함께 열린다 */
+var song=$("song"),body=$("s-body"),full=false;
 function openSong(n){
-  var h=HYMNS[n],watch="https://www.youtube.com/watch?v="+h.yt,view="https://drive.google.com/file/d/"+h.score+"/view";
+  var h=HYMNS[n],L=SLIDES[n],watch="https://www.youtube.com/watch?v="+h.yt,view="https://drive.google.com/file/d/"+h.score+"/view";
   var local=location.protocol!=="https:"&&location.protocol!=="http:";   /* 내려받은 파일로 열면 유튜브가 페이지 안 재생을 막는다 */
   $("s-title").innerHTML=two(h.ko,h.en);
-  $("s-body").innerHTML=(local?"":'<div class="frame video"><iframe title="'+h.ko+'" src="https://www.youtube.com/embed/'+h.yt+'?autoplay=1&amp;playsinline=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="note">'+two("소리가 바로 나오지 않으면 영상의 재생 단추를 한 번 눌러 주십시오.","If the sound does not start, tap play on the video.")+'</p>')
-   +'<div class="links"><a class="btn" target="_blank" rel="noopener" href="'+watch+'">'+two("유튜브에서 찬송 듣기","Listen on YouTube")+'</a><a class="btn" target="_blank" rel="noopener" href="'+view+'">'+two("악보 크게 보기","Open the score")+'</a></div>'
-   +'<div class="frame" style="padding-top:'+(h.ratio*100)+'%"><iframe title="'+n+'장 악보 Score" src="https://drive.google.com/file/d/'+h.score+'/preview"></iframe></div>';
-  open($("song"),function(){$("s-body").innerHTML=""});
-  $("song").querySelector(".scroll").scrollTop=0;
-  $("song").querySelector("[data-close]").focus();
+  var yt='<a class="btn" target="_blank" rel="noopener" href="'+watch+'">'+two("유튜브에서 찬송 듣기","Listen on YouTube")+'</a>';
+  body.innerHTML=L.map(function(src,i){return '<img class="slide" alt="새찬송가 '+n+'장 악보 '+(i+1)+' / '+L.length+'"'+(i>2?' loading="lazy"':'')+' src="'+src+'">'}).join("")
+   +'<div class="end">'+(local?"":'<p>'+two("소리가 나오지 않으면 영상의 재생 단추를 눌러 주십시오.","If there is no sound, tap play on the video.")+'</p>'+yt)+'<a class="btn" target="_blank" rel="noopener" href="'+view+'">'+two("한 장 악보 보기","See the one-page score")+'</a><p>'+two("악보 슬라이드: 예수찬양방송선교회","Score slides: 예수찬양방송선교회")+'</p></div>';
+  $("s-player").innerHTML=local?yt:'<iframe title="'+h.ko+'" src="https://www.youtube.com/embed/'+h.yt+'?autoplay=1&amp;playsinline=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  open(song,function(){body.innerHTML="";$("s-player").innerHTML="";full=false;if(document.fullscreenElement)document.exitFullscreen().catch(function(){});if(!stack.length)sleep()});
+  body.scrollTop=0;body.focus({preventScroll:true});awake();
+  /* 전체 화면을 지원하지 않는 아이폰에서는 이 화면이 브라우저 안을 가득 채운다 */
+  if(song.requestFullscreen)song.requestFullscreen().then(function(){if(song.hidden)document.exitFullscreen();else full=true}).catch(function(){});
 }
+document.addEventListener("fullscreenchange",function(){if(!document.fullscreenElement&&full&&!song.hidden){full=false;close()}});
+function turn(d){
+  var k=[].slice.call(body.children),at=0,top=body.getBoundingClientRect().top;
+  k.forEach(function(e,i){if(e.getBoundingClientRect().top-top<=8)at=i});
+  var t=k[Math.max(0,Math.min(k.length-1,at+d))];
+  body.scrollTop+=t.getBoundingClientRect().top-top;
+}
+body.addEventListener("click",function(e){if(e.target.className==="slide")turn(e.clientX<window.innerWidth/3?-1:1)});
 
 /* 한 순서씩 보기 */
 var steps=all("#order > .step"),cur=0,lock=null;
@@ -340,15 +368,17 @@ function show(i){
   $("prev").disabled=cur===0;
   $("next").innerHTML=cur===steps.length-1?two("예배 마치기","Finish"):two("다음","Next");
 }
-function awake(){try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(l){if(stack.length)lock=l;else l.release()}).catch(function(){})}catch(e){}}
-document.addEventListener("visibilitychange",function(){if(!document.hidden&&!$("guide").hidden)awake()});
-$("start").addEventListener("click",function(){show(0);open($("guide"),function(){if(lock){try{lock.release()}catch(e){}lock=null}});$("stage").focus();awake()});
+function awake(){try{if(navigator.wakeLock&&(!lock||lock.released))navigator.wakeLock.request("screen").then(function(l){if(stack.length)lock=l;else l.release()}).catch(function(){})}catch(e){}}
+function sleep(){if(lock){try{lock.release()}catch(e){}lock=null}}
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&stack.length)awake()});
+$("start").addEventListener("click",function(){show(0);open($("guide"),sleep);$("stage").focus();awake()});
 $("prev").addEventListener("click",function(){show(cur-1);$("stage").focus()});
 $("next").addEventListener("click",function(){if(cur===steps.length-1)close();else{show(cur+1);$("stage").focus()}});
 document.addEventListener("keydown",function(e){
   if(!stack.length)return;
   if(e.key==="Escape"){close();return}
-  if(stack[stack.length-1].el!==$("guide"))return;
+  var fwd=e.key==="ArrowRight"||e.key==="ArrowDown"||e.key==="PageDown"||e.key===" ",back=e.key==="ArrowLeft"||e.key==="ArrowUp"||e.key==="PageUp";
+  if(stack[stack.length-1].el===song){if((fwd||back)&&!(e.key===" "&&/^(A|BUTTON)$/.test(e.target.tagName))){e.preventDefault();turn(fwd?1:-1)}return}
   if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();if(cur<steps.length-1)show(cur+1)}
   if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();show(cur-1)}
 });
